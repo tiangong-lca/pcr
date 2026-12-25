@@ -1,0 +1,23 @@
+name: Fixed offline verification on isolated workers
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  windows:
+    if: >-
+      github.repository_id == '1277836444' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/ci/joint-win-49f2b2b8' &&
+      github.actor_id == '31125281' &&
+      (github.triggering_actor == 'linancn' || github.triggering_actor == 'tg-ci-140-6ec260[bot]') &&
+      github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/native-win.yml@refs/heads/ci/joint-win-49f2b2b8'
+    runs-on:
+      group: tg-pcr-windows-accept
+      labels: tg-windows-49f2b2b8
+    timeout-minutes: 18
+    steps:
+      - name: Check PCR 49f2b2b8 portable and sealed distributions
+        shell: pwsh
+        run: |
+          if ((Get-FileHash 'D:\lane.ps1').Hash -ne 'ab97b0eb7968366a104a1740bd0f382eb73c1b45a22240cbb0437c8af18e9470') { throw 'worker integrity' }
+          & D:\lane.ps1
