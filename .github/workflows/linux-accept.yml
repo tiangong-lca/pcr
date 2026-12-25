@@ -1,0 +1,32 @@
+name: Isolated PCR qualification
+on:
+  push:
+    branches: [ci/edge-check-bf8c9b4d]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.actor_id == '31125281' && github.triggering_actor == 'linancn'
+    uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@c58ba8970c6c35d473a0bd5315130a91a456ff65
+  hosted:
+    if: github.actor_id == '31125281' && github.triggering_actor != 'linancn' && github.run_attempt > 1
+    uses: tiangong-lca/pcr/.github/workflows/linux-recovery.yml@c58ba8970c6c35d473a0bd5315130a91a456ff65
+  verify-route:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [qualification, hosted]
+    timeout-minutes: 3
+    steps:
+      - name: Require exactly one complete successful route
+        env:
+          LOCAL: ${{ needs.qualification.result }}
+          HOSTED: ${{ needs.hosted.result }}
+          OPERATOR: ${{ github.triggering_actor }}
+        run: |
+          if [ "$OPERATOR" = linancn ]; then
+            test "$LOCAL/$HOSTED" = success/skipped
+          else
+            test "$LOCAL/$HOSTED" = skipped/success
+            echo "::error::Hosted recovery excludes macOS. Direct verification is still required."
+            exit 1
+          fi
