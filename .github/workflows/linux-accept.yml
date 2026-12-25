@@ -1,16 +1,16 @@
 name: Isolated PCR qualification
 on:
   push:
-    branches: [ci/direct-accept-82b331f0]
+    branches: [ci/cache-accept-82b331f0]
 permissions:
   contents: read
 jobs:
   qualification:
     if: github.actor_id == '31125281' && github.triggering_actor == 'linancn'
-    uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@18d8bfe03bcfb856c5f2c1985cf62d39df6701e5
+    uses: tiangong-lca/pcr/.github/workflows/linux-fixed.yml@af90a13bdbef2751b0c31288bf051189ba27ca4a
   hosted:
     if: github.actor_id == '31125281' && github.triggering_actor != 'linancn' && github.run_attempt > 1
-    uses: tiangong-lca/pcr/.github/workflows/linux-recovery.yml@18d8bfe03bcfb856c5f2c1985cf62d39df6701e5
+    uses: tiangong-lca/pcr/.github/workflows/linux-recovery.yml@af90a13bdbef2751b0c31288bf051189ba27ca4a
   verify-route:
     if: always()
     runs-on: ubuntu-latest
