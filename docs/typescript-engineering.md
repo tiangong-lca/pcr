@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-12-22
-lastReviewedCommit: 59cc1f8a1aacd83912401116dad1be82cb447146
-lastReviewedNote: "PCR #261: reviewed Playwright 1.66.0 and @types/node 24.19.5 qualification-tools upgrade (QUALIFIED_PLAYWRIGHT_VERSION updated in scripts/engineering/site-browser.ts); governance and v0.4.18 release contracts remain unchanged."
+lastReviewedAt: 2026-12-27
+lastReviewedCommit: ce7088619400270021b2482e54b71d22b3cbcd6e
+lastReviewedNote: "Reviewed fail-closed opt-in darwin-arm64 CI_LOCAL_PLATFORMS routing in validate.yml; TypeScript engineering gates remain unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md
