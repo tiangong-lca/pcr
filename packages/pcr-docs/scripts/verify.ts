@@ -1,5 +1,5 @@
-import {boundInspectorSources} from '../lib/inspector-sources.ts';
-import {readOriginalInspector,readRepositoryInspector} from './inspector-originals.ts';
+import { isolatedMainBuild } from "./resource-budget.ts";
+import { parallelVerifyRecords, parallelVerifySearch, verifyRecords } from "./parallel-docs.ts";
 import {RAW_MANIFEST_FILE,parseRawManifest,requiresRawManifest,rawManifestEntries}from'../lib/raw-manifest.ts';
 import {verifyRawManifestSources,readCanonicalRawSource,createRawBinding}from'./raw-manifest-export.ts';
 import { parseSourceVerifyWorkers, verifySourceDocuments } from "./verify-source-pool.ts";
@@ -9,7 +9,6 @@ import {createProviderRuntime,verifyProviderRuntimeExport,verifyPublishedChapter
 import {verifyStaticRouteAliases} from "./static-route-aliases.ts";
 import {verifySearchAssets} from "./search-assets.ts";
 import {parseSiteManifest} from "../lib/site-contracts.ts";
-import {decodeRecordData} from "../lib/record-data.ts";
 import {parseGenerationReport} from "./generation-report.ts";
 import {isUnknownRecord} from "../../pcr-core/src/types.ts";
 import fs from "node:fs";
@@ -45,7 +44,9 @@ if(rawManifest){
  const bytes=fs.readFileSync(path.join(out,RAW_MANIFEST_FILE)),binding=createRawBinding(rawManifest,bytes);
  if(fs.readFileSync(path.join(app,'.generated/raw-binding.json'),'utf8')!==JSON.stringify(binding)+'\n')throw new Error('Raw binding differs from the canonical manifest');
 }else if(fs.existsSync(path.join(out,RAW_MANIFEST_FILE)))throw new Error('Undeclared raw manifest');
-await verifySearchAssets(out, manifest.sourceCommit, report.search, path.join(app, '.generated/search-reference'));
+if (isolatedMainBuild()) {
+  await parallelVerifySearch({ app, out, commit: manifest.sourceCommit, reports: report.search });
+} else await verifySearchAssets(out, manifest.sourceCommit, report.search, path.join(app, '.generated/search-reference'));
 verifyStaticRouteAliases(out, manifest.sourceCommit);
 const providerRuntime = verifyProviderRuntimeExport(out, manifest.sourceCommit, createProviderRuntime(root, manifest.sourceCommit));
 verifyPublishedChapterAnchors(root, out, providerRuntime);
@@ -139,14 +140,9 @@ for (const record of manifest.records) {
   }
 }
 // Every public inspector record must restore its full generated source, including historical releases.
-for (const record of [...manifest.records, ...(manifest.historicalRecords ?? [])]) {
-  const expected = fs.readFileSync(path.join(app, ".generated", record.dataPath), "utf8");
-  const originals = boundInspectorSources(record);
-  const restored = originals
-    ? (rawManifest?readRepositoryInspector(root,record.dataPath,originals):readOriginalInspector(path.join(out, 'generated/raw'), record.dataPath, originals))
-    : decodeRecordData(JSON.parse(fs.readFileSync(path.join(out, record.dataUrl), "utf8")), record.dataKey);
-  requireThat(JSON.stringify(restored) === expected, "Inspector data changed " + record.dataPath);
-}
+const check = { app, root, out, raw: !!rawManifest, records: [...manifest.records, ...(manifest.historicalRecords ?? [])] };
+if (isolatedMainBuild()) await parallelVerifyRecords(check);
+else verifyRecords(check);
 await verifySourceDocuments({app, root, out, origin: manifest.origin, manifest, report,
   documents: report.documents, parsed, readPage}, sourceVerifyWorkers);
 const publicHomes = publicHomeLanguages(manifest);

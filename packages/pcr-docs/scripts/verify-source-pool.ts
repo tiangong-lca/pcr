@@ -1,3 +1,4 @@
+import { isolatedMainBuild } from "./resource-budget.ts";
 import { fork, type ChildProcess } from "node:child_process";
 import { isUnknownRecord } from "../../pcr-core/src/types.ts";
 import { buildNodeOptions } from "./build-storage.ts";
@@ -8,7 +9,7 @@ export interface SourceVerificationRun extends SourceVerificationContext {
   readonly origin: string;
   readonly out: string;
 }
-export type SourceVerifyWorkerCount = 1 | 2 | 3 | 4;
+export type SourceVerifyWorkerCount = 1 | 2 | 3 | 4 | 24;
 export interface SourceWorkerOptions {
   readonly workers?: SourceVerifyWorkerCount;
   readonly workerFile?: URL;
@@ -27,6 +28,7 @@ export function parseSourceVerifyWorkers(raw: string | undefined): SourceVerifyW
   if (raw === "2") return 2;
   if (raw === "3") return 3;
   if (raw === "4") return 4;
+  if (raw === "24" && isolatedMainBuild()) return 24;
   throw new Error("PCR_SOURCE_VERIFY_WORKERS must be 1, 2, 3, or 4");
 }
 
@@ -45,7 +47,7 @@ export async function verifySourceDocuments(context: SourceVerificationRun, work
 /** Options expose the child boundary to owner tests without adding a runtime file override. */
 export async function runSourceVerificationPool(context: SourceVerificationRun, options: SourceWorkerOptions = {}): Promise<void> {
   const workerCount = options.workers ?? 2;
-  if (workerCount !== 1 && workerCount !== 2 && workerCount !== 3 && workerCount !== 4) throw new Error("Invalid source verification pool size");
+  if (workerCount !== 1 && workerCount !== 2 && workerCount !== 3 && workerCount !== 4 && !(workerCount === 24 && isolatedMainBuild())) throw new Error("Invalid source verification pool size");
   if (!context.documents.length) return;
   const workerFile = options.workerFile ?? new URL(import.meta.url.endsWith(".js") ? "./verify-source-worker.js" : "./verify-source-worker.ts", import.meta.url);
   const createChild = options.createChild ?? fork;

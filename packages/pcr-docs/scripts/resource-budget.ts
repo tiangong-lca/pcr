@@ -135,6 +135,14 @@ export function measureProcessTree({
   if (bytes <= 0) throw new Error("Process memory measurement returned zero.");
   return bytes;
 }
+/** The consumer is hosted. Decide from the trusted workflow and plan, never from the incoming build log. */
+export function isolatedMainBuild(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.PCR_WEB_PROFILE === "isolated-main" &&
+    env.GITHUB_REPOSITORY === "tiangong-lca/pcr" &&
+    env.GITHUB_WORKFLOW_REF === "tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main" &&
+    env.GITHUB_EVENT_NAME === "push" && env.GITHUB_REF === "refs/heads/main";
+}
+
 export function assertBuildResources({
   peakResidentBytes,
   memoryMeasurement,
@@ -143,8 +151,9 @@ export function assertBuildResources({
     throw new Error(
       "Production build requires working process-memory measurement.",
     );
-  if (peakResidentBytes > 6_000_000_000)
-    throw new Error("PCR build exceeded the 6 GB process memory budget.");
+  const gigabytes = isolatedMainBuild() ? 32 : 6;
+  if (peakResidentBytes > gigabytes * 1_000_000_000)
+    throw new Error(`PCR build exceeded the ${gigabytes} GB process memory budget.`);
 }
 
 /** One ordered contract for the actual producer and both source-bound handoff validators. */

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { measureProcessTree, assertBuildResources, runMeasuredBuildStage, WEB_BUILD_STAGE_ARGS, WEB_BUILD_COMMANDS, BuildStageFailure, type BuildStageMetrics } from "./resource-budget.ts";
+import { isolatedMainBuild, measureProcessTree, assertBuildResources, runMeasuredBuildStage, WEB_BUILD_STAGE_ARGS, WEB_BUILD_COMMANDS, BuildStageFailure, type BuildStageMetrics } from "./resource-budget.ts";
 import { buildNodeOptions } from "./build-storage.ts";
 import { isUnknownRecord } from "../../pcr-core/src/types.ts";
 import fs from "node:fs";
@@ -18,6 +18,32 @@ test("static export bounds simultaneous page renders without raising either memo
   assert.equal(experimental.staticGenerationMaxConcurrency, 1);
   assert.match(buildNodeOptions(undefined), /--max-old-space-size=4096/u);
   assert.throws(() => assertBuildResources({ peakResidentBytes: 6_000_000_001, memoryMeasurement: "process-tree-rss" }));
+});
+
+test("only the opted-in main producer and its sealer can accept the 32 GB profile", () => {
+  const env = {
+    PCR_WEB_PROFILE: "isolated-main", GITHUB_REPOSITORY: "tiangong-lca/pcr",
+    GITHUB_WORKFLOW_REF: "tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main",
+    GITHUB_EVENT_NAME: "push", GITHUB_REF: "refs/heads/main",
+  };
+  assert.ok(isolatedMainBuild(env));
+  for (const override of [
+    { PCR_WEB_PROFILE: "standard" }, { GITHUB_REPOSITORY: "other/pcr" },
+    { GITHUB_EVENT_NAME: "pull_request" }, { GITHUB_REF: "refs/tags/v1.0.0" },
+    { GITHUB_WORKFLOW_REF: "tiangong-lca/pcr/.github/workflows/publish.yml@refs/heads/main" },
+  ]) assert.equal(isolatedMainBuild({ ...env, ...override }), false);
+  const previous = { ...process.env };
+  try {
+    Object.assign(process.env, env);
+    assertBuildResources({ peakResidentBytes: 32_000_000_000, memoryMeasurement: "process-tree-rss" });
+    assert.throws(() => assertBuildResources({ peakResidentBytes: 32_000_000_001, memoryMeasurement: "process-tree-rss" }));
+    assert.throws(() => assertBuildResources({ peakResidentBytes: 1, memoryMeasurement: "missing" }));
+  } finally {
+    for (const key of Object.keys(env)) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  }
 });
 
 test("failed build diagnostics do not replace the previous successful metrics or export", () => {

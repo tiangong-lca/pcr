@@ -257,6 +257,16 @@ both `web-build` and `documentation` in full and data lanes; transfer or sealing
 failure cannot be hidden behind a successful web render. Local
 `npm run validate`, `npm test` and `all`/`root` remain complete entrypoints.
 
+Only the web-build job can opt into the ephemeral `tg-pcr-main` pool.
+Restrict its dedicated runner group to
+`tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main` before
+setting the repository variable `CI_ISOLATED_MAIN=true`. Keep credentials,
+host files and private network services inaccessible to job code.
+For rollback unset the variable and start a fresh run including the plan.
+Already queued jobs do not move automatically. Hosted artifact acceptance
+uses the frozen plan's producer profile and checks the workflow context.
+Release calls, PRs and all other jobs remain on hosted runners.
+
 The documentation worker packages a verified outside-root web artifact from a
 fresh checkout, not from producer-private generation directories. Its explicit
 `--web-build-handoff` input binds the source, invocation, complete successful

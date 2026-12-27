@@ -37,6 +37,14 @@ jobs:
     timeout-minutes: 10
     outputs:
       mode: ${{ steps.plan.outputs.mode }}
+      # Both producer and sealer must agree on the producer's budget.
+      web_runner: >-
+        ${{ github.event_name == 'push' &&
+        github.ref == 'refs/heads/main' &&
+        github.repository == 'tiangong-lca/pcr' &&
+        github.workflow_ref == 'tiangong-lca/pcr/.github/workflows/validate.yml@refs/heads/main' &&
+        vars.CI_ISOLATED_MAIN == 'true' &&
+        'tg-pcr-main' || 'ubuntu-latest' }}
       plan_artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -239,7 +247,9 @@ jobs:
   web-build:
     needs: plan
     if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
-    runs-on: ubuntu-latest
+    runs-on: ${{ needs.plan.outputs.web_runner || 'ubuntu-latest' }}
+    env:
+      PCR_WEB_PROFILE: ${{ needs.plan.outputs.web_runner == 'tg-pcr-main' && 'isolated-main' || 'standard' }}
     # Instrumented full export runs here; EdgeOne only imports the sealed archive.
     timeout-minutes: 120
     outputs:
@@ -250,6 +260,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       # The workspace source repository is private, so this job consumes the generated snapshot
       # instead of fetching a private action or holding a token. Check it before installing or
       # building: a snapshot that no longer matches its manifest must fail in seconds, not minutes.
@@ -301,8 +312,8 @@ jobs:
       - name: Build and verify the full static library
         env:
           NEXT_TELEMETRY_DISABLED: '1'
-          PCR_DOCS_GENERATE_WORKERS: '2'
-          PCR_SOURCE_VERIFY_WORKERS: '4'
+          PCR_DOCS_GENERATE_WORKERS: ${{ needs.plan.outputs.web_runner == 'tg-pcr-main' && '24' || '2' }}
+          PCR_SOURCE_VERIFY_WORKERS: ${{ needs.plan.outputs.web_runner == 'tg-pcr-main' && '24' || '4' }}
           PCR_BUILD_RELOCATE: '1'
           PCR_EDGEONE_PREBUILT_ASSETS: '1'
           # Public ownership markers already served by the production site.
@@ -342,6 +353,8 @@ jobs:
     needs: [plan, web-build]
     if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
     runs-on: ubuntu-latest
+    env:
+      PCR_WEB_PROFILE: ${{ needs.plan.outputs.web_runner == 'tg-pcr-main' && 'isolated-main' || 'standard' }}
     # Sealing consumes the exact verified web export; it never rebuilds Next.
     timeout-minutes: 120
     outputs:

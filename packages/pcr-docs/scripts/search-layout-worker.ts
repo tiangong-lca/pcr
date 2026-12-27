@@ -11,15 +11,31 @@ export interface SearchDocumentInput {
   text: string;
 }
 
+/** Both worker schedules must use identical boundaries and original document IDs. */
+export function logicalShards(docs: readonly SearchDocumentInput[]): SearchDocumentInput[][] {
+  const shards: SearchDocumentInput[][] = [];
+  let bucket: SearchDocumentInput[] = [];
+  let bytes = 0;
+  for (const doc of docs) {
+    const size = Buffer.byteLength(doc.text);
+    if (bucket.length && bytes + size > 2_000_000) {
+      shards.push(bucket);
+      bucket = [];
+      bytes = 0;
+    }
+    bucket.push(doc);
+    bytes += size;
+  }
+  if (bucket.length) shards.push(bucket);
+  return shards;
+}
+
 export async function buildSearchLogicalWires(
   docs: readonly SearchDocumentInput[],
   language: string,
 ): Promise<string[]> {
   const logicalWires: string[] = [];
-  let bucket: SearchDocumentInput[] = [];
-  let bytes = 0;
-  async function flush(): Promise<void> {
-    if (!bucket.length) return;
+  async function encode(bucket: SearchDocumentInput[]): Promise<string> {
     const index = new Index({
       tokenize: "strict",
       resolution: SEARCH_SCORE_SLOTS,
@@ -41,17 +57,11 @@ export async function buildSearchLogicalWires(
     if (Buffer.byteLength(payload) > 20_000_000) {
       throw new Error("Search shard exceeds 20MB: " + language);
     }
-    logicalWires.push(payload);
-    bucket = [];
-    bytes = 0;
+    return payload;
   }
-  for (const doc of docs) {
-    const size = Buffer.byteLength(doc.text);
-    if (bytes + size > 2_000_000) await flush();
-    bucket.push(doc);
-    bytes += size;
+  for (const bucket of logicalShards(docs)) {
+    logicalWires.push(await encode(bucket));
   }
-  await flush();
   return logicalWires;
 }
 

@@ -1262,6 +1262,13 @@ export function readPcrDistributionCatalog({ root }: { root: string }): CatalogE
   return readPcrCatalog(path.resolve(root));
 }
 
+/** For slices of the checked, globally ordered distribution catalog in a frozen checkout. */
+export function readMaterialCatalogEntry(root: string, entry: CatalogEntry): PcrRecord | null {
+  if (!currentCatalogEntryMatchesScope(root, entry, "material")) return null;
+  const record = currentPcrEntry(root, entry);
+  return recordMatchesScope(record, "material") ? record : null;
+}
+
 // Builder-only: preserves legacy catalog records without following alias redirects.
 export function readPcrDistributionSnapshot(options: ReadPcrOptions): CurrentPcrSnapshot {
   return getCurrentPcrSnapshotUnchecked(options);

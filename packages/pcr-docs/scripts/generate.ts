@@ -41,7 +41,9 @@ import {
 } from "./markdown.ts";
 import { SUMMARY_LIMIT, catalogSummary, documentSummary } from "./summaries.ts";
 import { SearchLayoutPool } from "./search-layout-pool.ts";
-import { buildSearchLogicalWires } from "./search-layout-worker.ts";
+import { isolatedMainBuild } from "./resource-budget.ts";
+import { parallelCatalog, parallelPacks, parallelLayout } from "./parallel-docs.ts";
+import { buildSearchLogicalWires, logicalShards } from "./search-layout-worker.ts";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { values: options } = parseArgs({
   options: {
@@ -473,7 +475,8 @@ function catalogPage(language: string, slugs: string[], title: string, records: 
 }
 async function generate() {
   fs.mkdirSync(stage, { recursive: true });
-  const pcrs = listPcrs({ root, scope: "material" });
+  const parallel = isolatedMainBuild();
+  const pcrs = parallel ? await parallelCatalog(root) : listPcrs({ root, scope: "material" });
   if (!pcrs.length) throw new Error("Empty material PCR catalog.");
   const codes = [
     ...new Set(
@@ -887,15 +890,23 @@ async function generate() {
     return { language, docs, recordCount: docs.length };
   });
   searches.clear();
+  const references = new Map<string, Buffer>();
   let plannedSearches: Array<{ language: string; recordCount: number; logicalWires: string[]; layout: DemandLayout }>;
   if (generateWorkers > 1 && languageEntries.length > 0) {
-    const searchPool = new SearchLayoutPool(2);
+    const searchPool = new SearchLayoutPool(parallel ? 12 : 2);
     try {
       plannedSearches = await Promise.all(
         languageEntries.map(async (entry) => {
-          const logicalWires = await searchPool.buildWires(entry.docs, entry.language);
+          const logicalWires = parallel
+            ? (await Promise.all(logicalShards(entry.docs).map(shard => searchPool.buildWires(shard, entry.language)))).flat()
+            : await searchPool.buildWires(entry.docs, entry.language);
           entry.docs.length = 0;
-          const layout = planDemandSearch(logicalWires, commit, entry.language);
+          let layout: DemandLayout;
+          if (parallel) {
+            const planned = await parallelLayout(logicalWires, commit, entry.language);
+            references.set(entry.language, planned.reference);
+            layout = planned.layout;
+          } else layout = planDemandSearch(logicalWires, commit, entry.language);
           return { language: entry.language, recordCount: entry.recordCount, logicalWires, layout };
         }),
       );
@@ -913,7 +924,7 @@ async function generate() {
   }
   for (const { language, recordCount, logicalWires, layout } of plannedSearches) {
     const shards = layout.manifest.files, logicalShardCount = logicalWires.length;
-    write("search-reference/" + language + ".json.gz", gzipSync(JSON.stringify({sourceCommit:commit,language,wires:logicalWires}),{level:9}));
+    write("search-reference/" + language + ".json.gz", references.get(language) ?? gzipSync(JSON.stringify({sourceCommit:commit,language,wires:logicalWires}),{level:9}));
     for (const {descriptor, payload} of layout.files) {
       write("public" + descriptor.url.slice("/generated".length), payload);
     }
@@ -965,7 +976,10 @@ async function generate() {
   manifest.counts.languages = codes.length;
   report.metrics = { ...manifest.counts, generationMs: Date.now() - started };
   report.summaries = { ...summaries, limit: SUMMARY_LIMIT };
-  const recordDataPacking = writeRecordDataPacks(stage, [...manifest.records, ...manifest.historicalRecords],rawBlob?{sourceRoot:root}:{});
+  const recordsToPack = [...manifest.records, ...manifest.historicalRecords];
+  const recordDataPacking = parallel
+    ? await parallelPacks(stage, recordsToPack, rawBlob ? root : undefined)
+    : writeRecordDataPacks(stage, recordsToPack, rawBlob ? { sourceRoot: root } : {});
   json("record-data-packing.json", recordDataPacking);
   console.log(JSON.stringify({event: "record-data-packing", ...recordDataPacking}));
   write("site.json", serializeSiteMetadata(manifest));

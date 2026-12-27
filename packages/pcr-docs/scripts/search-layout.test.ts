@@ -6,7 +6,16 @@ import {gzipSync} from 'node:zlib';
 import {packSearchShards,unpackSearchFile,readSearchManifest,type SearchManifest,type SearchPhysicalFile} from '../lib/search-pack.ts';
 import {escapeSearchDictionary, planSearchPacksAsync} from './search-layout.ts';
 import {SearchLayoutPool} from './search-layout-pool.ts';
-import {buildSearchLogicalWires} from './search-layout-worker.ts';
+import {buildSearchLogicalWires,logicalShards} from './search-layout-worker.ts';
+test('logical shards keep UTF-8 byte limits, input ordering and oversized singletons', () => {
+  const docs = ['a'.repeat(1_999_997), '中', 'x', 'b'.repeat(2_000_001), 'z'].map((text, i) => ({
+    text, record: {id: String(i), type: 'page' as const, url: '/', content: '', description: ''},
+  }));
+  const shards = logicalShards(docs);
+  assert.deepEqual(shards.map(shard => shard.map(doc => doc.record.id)), [['0','1'],['2'],['3'],['4']]);
+  assert.deepEqual(logicalShards([]), []);
+});
+
 type Layout={manifest:SearchManifest;manifestText:string;files:{descriptor:SearchPhysicalFile;payload:string}[];rawBytes:number;gzipBytes:number};
 type Planner=(wires:readonly string[],commit:string,language:string)=>Layout;
 const commit='a'.repeat(40),language='zh-CN';

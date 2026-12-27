@@ -257,7 +257,7 @@ function parsePax(bytes: Buffer, strictPaths: boolean): string | null {
 /** Callbacks receive {path,bytes} and file chunks; no entries are extracted by this reader. */
 export async function readProductArchive(filename: string, { allowDirectories = false, collect = [], signal, onFileStart = () => {}, onFileChunk = () => {}, onFileEnd = () => {} }: ArchiveReadOptions = {}) {
   signal?.throwIfAborted();
-  const source = createReadStream(filename, { signal }), stream = source.pipe(createGunzip());
+  const source = createReadStream(filename, { signal, highWaterMark: 1024 * 1024 }), stream = source.pipe(createGunzip({ chunkSize: 256 * 1024 }));
   // pipe() does not forward upstream read errors to its destination.
   source.on("error", error => stream.destroy(error));
   const reader = new TarReader(stream, signal), files: ArchiveFile[] = [], seen = new Set<string>(), contents = new Map<string, Buffer>();
@@ -300,7 +300,7 @@ function npmVersion(root: string): string {
 async function fileProof(file: string, filename = path.basename(file)): Promise<ArtifactProof> {
   if (!lstatSync(file).isFile() || lstatSync(file).isSymbolicLink()) throw new Error("Product artifacts must be regular files.");
   const hash = createHash("sha256"); let bytes = 0;
-  for await (const chunk of createReadStream(file)) { hash.update(chunk); bytes += chunk.length; }
+  for await (const chunk of createReadStream(file, { highWaterMark: 1024 * 1024 })) { hash.update(chunk); bytes += chunk.length; }
   return { filename, bytes, sha256: hash.digest("hex") };
 }
 
@@ -501,7 +501,7 @@ export async function verifyProductArtifacts(directory: string, { expectedIdenti
     if (receipt.name !== source.name || receipt.version !== manifest.identity.version || receipt.tag !== manifest.identity.tag || receipt.sourceCommit !== manifest.identity.sourceCommit) throw new Error("Package artifact identity differs from product manifest.");
     const proof = proofs.find(item => item.filename === receipt.filename);
     if (!proof || proof.bytes !== receipt.bytes || proof.sha256 !== receipt.sha256) throw new Error("Package proof differs from artifact manifest.");
-    const digest = createHash("sha512"); for await (const chunk of createReadStream(path.join(directory, receipt.filename))) digest.update(chunk);
+    const digest = createHash("sha512"); for await (const chunk of createReadStream(path.join(directory, receipt.filename), { highWaterMark: 1024 * 1024 })) digest.update(chunk);
     if (`sha512-${digest.digest("base64")}` !== receipt.integrity) throw new Error("Package npm integrity differs.");
     const archive = await readProductArchive(path.join(directory, receipt.filename), { allowDirectories: true, collect: ["package/product-release.json", "package/package.json", "package/library.sqlite.json", `package/${READER_CAPABILITIES_FILENAME}`] });
     for (const entry of archive.files) if (!entry.path.startsWith("package/")) throw new Error("Npm archive contains a non-package file.");

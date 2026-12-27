@@ -1,3 +1,4 @@
+import { isolatedMainBuild } from "./resource-budget.ts";
 import { fork, type ChildProcess } from "node:child_process";
 import { createPcrReadContext, withPcrReadContextSession } from "../../pcr-core/src/index.ts";
 import { isUnknownRecord } from "../../pcr-core/src/types.ts";
@@ -16,7 +17,7 @@ export interface GeneratePcrPoolContext {
   readonly pcrs: readonly PcrWorkItem[];
   readonly onEntry: (index: number, result: PcrEntryResult) => void;
 }
-export type GenerateWorkerCount = 1 | 2 | 3 | 4;
+export type GenerateWorkerCount = 1 | 2 | 3 | 4 | 24;
 
 export interface GeneratePcrPoolOptions {
   readonly workers?: GenerateWorkerCount;
@@ -36,6 +37,7 @@ export function parseGenerateWorkers(raw: string | undefined): GenerateWorkerCou
   if (raw === "2") return 2;
   if (raw === "3") return 3;
   if (raw === "4") return 4;
+  if (raw === "24" && isolatedMainBuild()) return 24;
   throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1, 2, 3, or 4");
 }
 
@@ -60,7 +62,7 @@ export async function generatePcrEntries(context: GeneratePcrPoolContext, worker
 
 export async function runGeneratePcrPool(context: GeneratePcrPoolContext, options: GeneratePcrPoolOptions = {}): Promise<void> {
   const requestedWorkers = options.workers ?? 2;
-  if (requestedWorkers !== 1 && requestedWorkers !== 2 && requestedWorkers !== 3 && requestedWorkers !== 4) {
+  if (requestedWorkers !== 1 && requestedWorkers !== 2 && requestedWorkers !== 3 && requestedWorkers !== 4 && !(requestedWorkers === 24 && isolatedMainBuild())) {
     throw new Error("Invalid PCR generation pool size");
   }
   if (!context.pcrs.length) return;
