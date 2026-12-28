@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: 2026-10-04
-lastReviewedCommit: 4b6d2a5d2bab726a37481a01032aa36b7caa7bb5
-lastReviewedNote: "Reviewed strict Builder/Goal cutover, unchanged canonical and scientific gates, legacy state/receipt compatibility, runtime installation and typed test discovery. Site/release completion and formal production cutover remain tracked by #77 and #69."
+lastReviewedAt: "2026-12-29"
+lastReviewedCommit: "ba3ddb09da5c723021aa2d564cd688bbb04abc43"
+lastReviewedNote: "Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
 title: PCR Library Release Policy
 docType: contract
 scope: repo

@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+set -eu
+
+# Fast local pre-push gate (<60s): runtime pin, strict TypeScript checks, and changed PCR checks.
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+npm run runtime:check
+npm run typecheck:all
+
+base_ref="${PCR_PREPUSH_BASE:-origin/main}"
+if git rev-parse --verify "$base_ref^{commit}" >/dev/null 2>&1; then
+  changed_pcrs="$(
+    git diff --name-only "$base_ref"...HEAD -- 'library/pcrs/' \
+      | awk -F/ 'NF >= 6 && $1 == "library" && $2 == "pcrs" { print $1"/"$2"/"$3"/"$4"/"$5 }' \
+      | sort -u
+  )"
+  if [ -n "$changed_pcrs" ]; then
+    printf '%s\n' "$changed_pcrs" | while IFS= read -r pcr_dir; do
+      [ -d "$pcr_dir" ] || continue
+      node builder/cli/index.ts check --pcr "$pcr_dir"
+    done
+  fi
+fi

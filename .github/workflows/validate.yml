@@ -67,7 +67,27 @@ jobs:
 
   contracts:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,15 +96,17 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             packages/pcr-docs/package-lock.json
       - name: Install the pinned validation toolchain
         run: |
-          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
-          npm ci
-          npm --prefix packages/pcr-docs ci
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
+          npm ci --prefer-offline
+          npm --prefix packages/pcr-docs ci --prefer-offline
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
@@ -147,12 +169,32 @@ jobs:
   test-shards:
     needs: plan
     if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'pr-code'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        shard: [harness, core, builder, consumer, docs, engineering, corpus, general]
+        shard: [core-builder, harness-docs, consumer, corpus]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -160,22 +202,24 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             packages/pcr-docs/package-lock.json
       - name: Install pinned shard dependencies
         run: |
-          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
-          npm ci
-          npm --prefix packages/pcr-docs ci
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
+          npm ci --prefer-offline
+          npm --prefix packages/pcr-docs ci --prefer-offline
       - name: Bind the actual pinned npm entry for direct shard children
         run: |
           npm_cli="$(readlink -f "$(command -v npm)")"
           test "$(node "$npm_cli" --version)" = "$(jq -r '.npm' product-release.json)"
           printf 'npm_execpath=%s\n' "$npm_cli" >> "$GITHUB_ENV"
       - name: Restore Playwright browser cache for the consumer shard
-        if: matrix.shard == 'consumer'
+        if: matrix.shard == 'consumer' && runner.environment == 'github-hosted'
         id: playwright-consumer-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -184,16 +228,20 @@ jobs:
       - name: Install browser runtimes for the consumer shard
         if: matrix.shard == 'consumer'
         run: |
-          if [ "${{ steps.playwright-consumer-cache.outputs.cache-hit }}" = "true" ]; then
+          if node -e "import('playwright').then(async p => { const fs = await import('node:fs'); for (const b of ['chromium','firefox','webkit']) { if (!fs.existsSync(p[b].executablePath())) process.exit(1); } }).catch(() => process.exit(1))"; then
+            echo "Using preinstalled Playwright browsers from ${PLAYWRIGHT_BROWSERS_PATH:-default}"
+          elif [ "${{ steps.playwright-consumer-cache.outputs.cache-hit }}" = "true" ]; then
             node node_modules/playwright/cli.js install-deps chromium firefox webkit
           else
             node node_modules/playwright/cli.js install --with-deps chromium firefox webkit
           fi
       - name: Install PDF extraction for source-evidence tests
-        if: matrix.shard == 'harness'
+        if: matrix.shard == 'harness-docs'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
@@ -239,7 +287,27 @@ jobs:
   web-build:
     needs: plan
     if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     # Instrumented full export runs here; EdgeOne only imports the sealed archive.
     timeout-minutes: 120
     outputs:
@@ -282,14 +350,17 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             packages/pcr-docs/package-lock.json
       - name: Select the pinned product packaging toolchain
-        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+        run: |
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
       - name: Install locked dependencies
-        run: npm ci && npm --prefix packages/pcr-docs ci
+        run: npm ci --prefer-offline && npm --prefix packages/pcr-docs ci --prefer-offline
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
@@ -301,7 +372,8 @@ jobs:
       - name: Build and verify the full static library
         env:
           NEXT_TELEMETRY_DISABLED: '1'
-          PCR_DOCS_GENERATE_WORKERS: '2'
+          PCR_DOCS_GENERATE_WORKERS: ${{ runner.environment == 'self-hosted' && '4' || '2' }}
+          PCR_NEXT_CPUS: ${{ runner.environment == 'self-hosted' && '4' || '2' }}
           PCR_SOURCE_VERIFY_WORKERS: '4'
           PCR_BUILD_RELOCATE: '1'
           PCR_EDGEONE_PREBUILT_ASSETS: '1'
@@ -341,11 +413,32 @@ jobs:
   documentation:
     needs: [plan, web-build]
     if: needs.plan.outputs.mode == 'full' || needs.plan.outputs.mode == 'data'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     # Sealing consumes the exact verified web export; it never rebuilds Next.
     timeout-minutes: 120
     outputs:
       product_artifact_id: ${{ steps.product-upload.outputs.artifact-id }}
+      product_tag: ${{ inputs.product_tag || steps.candidate.outputs.tag }}
       coverage_artifact_id: ${{ needs.web-build.outputs.coverage_artifact_id }}
     steps:
       - name: Check out the same complete source history
@@ -355,11 +448,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Select the pinned product packaging toolchain
-        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+        run: |
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
       - name: Install locked product tools
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
@@ -422,13 +518,17 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
+            platform: linux-x64
           - os: ubuntu-24.04-arm
             arch: arm64
+            platform: linux-arm64
           - os: windows-latest
             arch: x64
+            platform: win32-x64
           # Use the explicit ARM64 image after repeated runner-allocation failures on macos-latest.
           - os: macos-15
             arch: arm64
+            platform: darwin-arm64
     runs-on: >-
       ${{
         (
@@ -446,9 +546,8 @@ jobs:
               github.event.pull_request.user.login != 'dependabot[bot]'
             )
           ) &&
-          matrix.os == 'macos-15' &&
-          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',darwin-arm64,')
-        ) && fromJSON(format('["self-hosted","tg-pcr-darwin-arm64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), format(',{0},', matrix.platform))
+        ) && fromJSON(format('["self-hosted","tg-pcr-{0}","tg-run-{1}-{2}"]', matrix.platform, github.run_id, github.run_attempt))
         || matrix.os
       }}
     timeout-minutes: 45
@@ -462,11 +561,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Select the pinned offline package manager
-        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+        shell: bash
+        run: |
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
       - name: Install locked build dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
       - name: Verify pinned runtime and runner architecture
         env:
           PCR_EXPECTED_ARCH: ${{ matrix.arch }}
@@ -485,12 +588,16 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
+            platform: linux-x64
           - os: ubuntu-24.04-arm
             arch: arm64
+            platform: linux-arm64
           - os: windows-latest
             arch: x64
+            platform: win32-x64
           - os: macos-15
             arch: arm64
+            platform: darwin-arm64
     runs-on: >-
       ${{
         (
@@ -508,9 +615,8 @@ jobs:
               github.event.pull_request.user.login != 'dependabot[bot]'
             )
           ) &&
-          matrix.os == 'macos-15' &&
-          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',darwin-arm64,')
-        ) && fromJSON(format('["self-hosted","tg-pcr-darwin-arm64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), format(',{0},', matrix.platform))
+        ) && fromJSON(format('["self-hosted","tg-pcr-{0}","tg-run-{1}-{2}"]', matrix.platform, github.run_id, github.run_attempt))
         || matrix.os
       }}
     timeout-minutes: 30
@@ -524,11 +630,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Select pinned package manager
-        run: npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+        shell: bash
+        run: |
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
       - name: Install qualification tools
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
       - name: Download the one sealed candidate
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -554,15 +664,36 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, firefox, webkit]
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Restore Playwright browser cache
+        if: runner.environment == 'github-hosted'
         id: playwright-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -570,18 +701,24 @@ jobs:
           key: playwright-${{ runner.os }}-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
       - name: Install pinned qualification tools
         run: |
-          # A slow Azure mirror can exhaust the job before any browser test runs.
-          # Preserve suites, signing keys and mirror priorities; replace only its exact URI.
-          for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
-            [ -f "$apt_source" ] || continue
-            sudo sed -i -E 's#https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)#https://archive.ubuntu.com/ubuntu/\1#g' "$apt_source"
-          done
-          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
-            node node_modules/playwright/cli.js install-deps ${{ matrix.engine }}
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
+          npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
+          if node -e "import('playwright').then(async p => { const fs = await import('node:fs'); if (!fs.existsSync(p['${{ matrix.engine }}'].executablePath())) process.exit(1); }).catch(() => process.exit(1))"; then
+            echo "Using preinstalled Playwright ${{ matrix.engine }} from ${PLAYWRIGHT_BROWSERS_PATH:-default}"
           else
-            node node_modules/playwright/cli.js install --with-deps ${{ matrix.engine }}
+            # A slow Azure mirror can exhaust the job before any browser test runs.
+            # Preserve suites, signing keys and mirror priorities; replace only its exact URI.
+            for apt_source in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+              [ -f "$apt_source" ] || continue
+              sudo sed -i -E 's#https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)#https://archive.ubuntu.com/ubuntu/\1#g' "$apt_source"
+            done
+            if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+              node node_modules/playwright/cli.js install-deps ${{ matrix.engine }}
+            else
+              node node_modules/playwright/cli.js install --with-deps ${{ matrix.engine }}
+            fi
           fi
       - name: Download the same sealed candidate
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -637,7 +774,27 @@ jobs:
   source-coverage:
     needs: [plan, test-shards, documentation]
     if: needs.plan.outputs.mode == 'full'
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{
+        (
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          (
+            github.event_name == 'workflow_dispatch' ||
+            (github.event_name == 'workflow_call' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))) ||
+            (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+            (
+              github.event_name == 'pull_request' &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]'
+            )
+          ) &&
+          contains(format(',{0},', vars.CI_LOCAL_PLATFORMS), ',linux-x64,')
+        ) && fromJSON(format('["self-hosted","tg-pcr-linux-x64","tg-run-{0}-{1}"]', github.run_id, github.run_attempt))
+        || 'ubuntu-latest'
+      }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -646,12 +803,14 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Install pinned measurement dependencies
         run: |
-          npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm --prefix packages/pcr-docs ci --ignore-scripts --no-audit --no-fund
+          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          fi
+          npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
+          npm --prefix packages/pcr-docs ci --prefer-offline --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.plan.outputs.plan_artifact_id }}
@@ -689,6 +848,10 @@ jobs:
     needs: [plan, contracts, test-shards, web-build, documentation, offline-distribution, provider-importer, sealed-distribution, sealed-web, source-coverage]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -706,3 +869,46 @@ jobs:
         env:
           CI_JOB_RESULTS: ${{ toJSON(needs) }}
         run: node scripts/engineering/ci-gate.ts "$RUNNER_TEMP/pcr-plan/ci.json"
+      - name: Create exact-SHA full qualification receipt
+        if: >-
+          success() &&
+          needs.plan.outputs.mode == 'full' &&
+          needs.documentation.outputs.product_artifact_id != '' &&
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_call')
+        env:
+          PCR_PRODUCT_TAG: ${{ needs.documentation.outputs.product_tag }}
+          PCR_PRODUCT_ARTIFACT_ID: ${{ needs.documentation.outputs.product_artifact_id }}
+        run: node builder/scripts/qualification-reuse.ts create "$RUNNER_TEMP/pcr-qualification-receipt/pcr-qualification-receipt-${GITHUB_SHA}.json"
+      - name: Attest exact-SHA full qualification receipt
+        if: >-
+          success() &&
+          needs.plan.outputs.mode == 'full' &&
+          needs.documentation.outputs.product_artifact_id != '' &&
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_call')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: ${{ runner.temp }}/pcr-qualification-receipt/pcr-qualification-receipt-${{ github.sha }}.json
+      - name: Preserve attested exact-SHA qualification receipt
+        if: >-
+          success() &&
+          needs.plan.outputs.mode == 'full' &&
+          needs.documentation.outputs.product_artifact_id != '' &&
+          github.repository == 'tiangong-lca/pcr' &&
+          github.repository_id == '1277836444' &&
+          github.repository_owner_id == '327771381' &&
+          github.actor != 'dependabot[bot]' &&
+          ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_call')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pcr-qualification-receipt-${{ github.sha }}
+          path: ${{ runner.temp }}/pcr-qualification-receipt/
+          if-no-files-found: error
+          retention-days: 30

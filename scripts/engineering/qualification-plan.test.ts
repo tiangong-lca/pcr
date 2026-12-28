@@ -54,17 +54,16 @@ test("fixed shard ownership partitions discovered tests exactly once and include
   const shards = partitionTests(files);
   assert.deepEqual(SHARD_NAMES.flatMap(shard => shards[shard]).sort(), [...files].sort());
   assert.equal(new Set(SHARD_NAMES.flatMap(shard => shards[shard])).size, files.length);
-  assert.deepEqual(shards.harness, files.slice(0, 2).sort());
-  assert.deepEqual(shards.builder, files.slice(2, 4));
-  assert.deepEqual(shards.core, [files[4]]);
+  assert.deepEqual(shards["harness-docs"], [files[0], files[1], files[8]].sort());
+  assert.deepEqual(shards["core-builder"], [files[2], files[3], files[4], files[9], files[10]].sort());
+  assert.deepEqual(shards.consumer, [files[6], files[7]].sort());
   assert.deepEqual(shards.corpus, [FULL_CORPUS_TEST]);
-  assert.deepEqual(shards.general, ["future/new.unit.test.ts"]);
   assert.deepEqual(partitionTests([...files].reverse()), shards);
   assert.throws(() => partitionTests([files[0]!, files[0]!]), /Duplicate qualification test/);
   const discovered = selectSuite(discoverSuites(REPOSITORY_ROOT), "all");
   const actual = partitionTests(discovered);
   assert.deepEqual(SHARD_NAMES.flatMap(shard => actual[shard]).sort(), discovered);
-  assert.ok(actual.engineering.includes("scripts/engineering/qualification-plan.test.ts"));
+  assert.ok(actual["core-builder"].includes("scripts/engineering/qualification-plan.test.ts"));
 });
 
 test("plan content is deterministic while distinct invocations invalidate same-source receipts", t => {
@@ -103,8 +102,8 @@ test("plan parser rejects incomplete membership, duplicate or missing shard defi
   const invalid = [
     { ...document, extra: "unexpected" },
     { ...document, plan: { ...document.plan, tests: [] } },
-    { ...document, plan: { ...document.plan, shards: { ...document.plan.shards, engineering: [] } } },
-    { ...document, plan: { ...document.plan, shards: { ...document.plan.shards, core: document.plan.shards.engineering } } },
+    { ...document, plan: { ...document.plan, shards: { ...document.plan.shards, "core-builder": [] } } },
+    { ...document, plan: { ...document.plan, shards: { ...document.plan.shards, "harness-docs": document.plan.shards["core-builder"] } } },
     { ...document, planHash: "foreign" },
   ];
   for (const value of invalid) {
@@ -129,17 +128,17 @@ test("verifier requires the exact expected set and rejects foreign, duplicate, m
     ["completedAt", "2026-10-04T00:00:00.000Z"], ["tests", [{ path: "foreign.test.ts", sha256: "foreign" }]],
   ] as const) {
     writeReceipts(document, receipts);
-    mutateReceipt(receipts, "engineering", receipt => { receipt[key] = value; });
+    mutateReceipt(receipts, "core-builder", receipt => { receipt[key] = value; });
     assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /Invalid|stale|Unknown/);
   }
   writeReceipts(document, receipts);
-  write(receipts, "duplicate.json", JSON.stringify(successfulReceipt(document, "engineering")));
+  write(receipts, "duplicate.json", JSON.stringify(successfulReceipt(document, "core-builder")));
   assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /Duplicate receipt shard/);
   rmSync(path.join(receipts, "duplicate.json"));
   rmSync(path.join(receipts, "corpus.json"));
   assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /Missing qualification receipts: corpus/);
   writeReceipts(document, receipts);
-  mutateReceipt(receipts, "core", receipt => { receipt["extra"] = true; });
+  mutateReceipt(receipts, "harness-docs", receipt => { receipt["extra"] = true; });
   assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /Invalid shard receipt fields/);
 });
 
@@ -148,26 +147,26 @@ test("real shard execution records only success and empty no-op receipts, with c
   writeQualificationPlan(root, planFile);
   for (const shard of SHARD_NAMES) assert.deepEqual(await runQualificationShard(root, planFile, shard, path.join(receipts, `${shard}.json`)), { exitCode: 0, signal: null });
   assert.equal(verifyQualificationReceipts(root, planFile, receipts).status, "passed");
-  const observed = JSON.parse(readFileSync(path.join(receipts, "engineering.json"), "utf8")) as ShardReceipt;
+  const observed = JSON.parse(readFileSync(path.join(receipts, "core-builder.json"), "utf8")) as ShardReceipt;
   assert.equal(observed.execution, "node-test");
   assert.equal(observed.tests.length, 1);
   assert.equal(JSON.parse(readFileSync(path.join(receipts, "corpus.json"), "utf8")).execution, "empty-shard");
   assert.throws(() => verifyQualificationReceipts(root, planFile, path.dirname(receipts)), /Foreign receipt artifact|Invalid shard receipt fields/);
   await assert.rejects(runQualificationShard(root, planFile, "arbitrary.test.ts", path.join(receipts, "invalid.json")), /Unknown qualification shard/);
-  await assert.rejects(runQualificationShard(root, planFile, "engineering", path.join(receipts, "engineering.json")), /Receipt already exists/);
+  await assert.rejects(runQualificationShard(root, planFile, "core-builder", path.join(receipts, "core-builder.json")), /Receipt already exists/);
 });
 
 test("failed tests and post-execution source drift cannot produce successful receipts", async t => {
   const { root, planFile, receipts } = fixture(t);
   write(root, "scripts/engineering/passing.test.ts", 'import test from "node:test"; test("failure", () => { throw new Error("real failure"); });');
   writeQualificationPlan(root, planFile);
-  const receipt = path.join(receipts, "engineering.json");
-  assert.deepEqual(await runQualificationShard(root, planFile, "engineering", receipt), { exitCode: 1, signal: null });
+  const receipt = path.join(receipts, "core-builder.json");
+  assert.deepEqual(await runQualificationShard(root, planFile, "core-builder", receipt), { exitCode: 1, signal: null });
   assert.equal(existsSync(receipt), false);
   rmSync(planFile);
   write(root, "scripts/engineering/passing.test.ts", `import { writeFileSync } from "node:fs"; import test from "node:test"; test("source drift", () => writeFileSync(${JSON.stringify(path.join(root, "tracked.txt"))}, "changed during run"));`);
   writeQualificationPlan(root, planFile);
-  await assert.rejects(runQualificationShard(root, planFile, "engineering", receipt), /Stale or modified qualification plan/);
+  await assert.rejects(runQualificationShard(root, planFile, "core-builder", receipt), /Stale or modified qualification plan/);
   assert.equal(existsSync(receipt), false);
 });
 
@@ -178,12 +177,12 @@ test("receipt traversal rejects symbolic links and unexpected artifacts", t => {
   write(receipts, "log.txt", "not a receipt");
   assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /Foreign receipt artifact/);
   rmSync(path.join(receipts, "log.txt"));
-  symlinkSync(path.join(receipts, "engineering.json"), path.join(receipts, "alias.json"));
+  symlinkSync(path.join(receipts, "core-builder.json"), path.join(receipts, "alias.json"));
   assert.throws(() => verifyQualificationReceipts(root, planFile, receipts), /symbolic link/);
 });
 
 test("standalone real browser tests belong to the browser-equipped consumer shard", () => {
   const shards = partitionTests(["tests/browser/viewer.browser.test.ts"]);
   assert.deepEqual(shards.consumer, ["tests/browser/viewer.browser.test.ts"]);
-  assert.deepEqual(shards.general, []);
+  assert.deepEqual(shards["core-builder"], []);
 });

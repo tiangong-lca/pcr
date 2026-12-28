@@ -26,25 +26,25 @@ function fixture(t:import('node:test').TestContext){
  const check=()=>qualifiedMeasurements(root,planFile,receipts,measurements,docs,'123','1');
  return {root,planFile,plan,receipts,measurements,docs,check};
 }
-test('selects exactly seven isolated measurements plus complete documentation after all eight receipts',t=>{
- const f=fixture(t);const result=f.check();assert.equal(result.runs.length,8);assert.deepEqual(result.uninstrumented,['corpus']);assert.equal(result.proof.shards.length,8);
+test('selects exactly three isolated measurements plus complete documentation after all four receipts',t=>{
+ const f=fixture(t);const result=f.check();assert.equal(result.runs.length,4);assert.deepEqual(result.uninstrumented,['corpus']);assert.equal(result.proof.shards.length,4);
  assert.throws(()=>qualifiedMeasurements(f.root,f.planFile,f.receipts,f.measurements,f.docs,'0','1'),/Invalid CI/);
  rmSync(path.join(f.receipts,'corpus.json'));assert.throws(f.check,/Missing qualification/);
 });
 test('missing or extra raw shard cannot be hidden by otherwise complete receipts',t=>{
  const f=fixture(t);mkdirSync(path.join(f.measurements,'foreign'));assert.throws(f.check,/Missing or extra/);rmSync(path.join(f.measurements,'foreign'),{recursive:true});
- rmSync(path.join(f.measurements,'pcr-coverage-core-123-1'),{recursive:true});assert.throws(f.check,/Missing or extra/);
+ rmSync(path.join(f.measurements,'pcr-coverage-core-builder-123-1'),{recursive:true});assert.throws(f.check,/Missing or extra/);
 });
 test('same-source raw data from an older qualification invocation is rejected',t=>{
- const f=fixture(t),file=path.join(f.measurements,'pcr-coverage-core-123-1','run.json');const raw=readFileSync(file,'utf8');
- const metadata=JSON.parse(raw) as Record<string,unknown>;metadata.qualification={qualificationId:'old',planHash:f.plan.planHash,selection:'core'};writeFileSync(file,JSON.stringify(metadata));assert.throws(f.check,/qualification/i);
+ const f=fixture(t),file=path.join(f.measurements,'pcr-coverage-core-builder-123-1','run.json');const raw=readFileSync(file,'utf8');
+ const metadata=JSON.parse(raw) as Record<string,unknown>;metadata.qualification={qualificationId:'old',planHash:f.plan.planHash,selection:'core-builder'};writeFileSync(file,JSON.stringify(metadata));assert.throws(f.check,/qualification/i);
  writeFileSync(file,raw);const doc=path.join(f.docs,'run.json');const value=JSON.parse(readFileSync(doc,'utf8')) as Record<string,unknown>;value.command=['npm','run','partial-build'];writeFileSync(doc,JSON.stringify(value));assert.throws(f.check,/complete documentation/);
 });
 test('foreign selection, command, source and instrumentation cannot qualify',t=>{
- const f=fixture(t),file=path.join(f.measurements,'pcr-coverage-core-123-1','run.json'),original=readFileSync(file,'utf8');
- for(const command of [[],['node','scripts/engineering/suites.ts','run','core'],['node','scripts/engineering/qualification-plan.ts','run',f.planFile,'builder','core.json']]){
+ const f=fixture(t),file=path.join(f.measurements,'pcr-coverage-core-builder-123-1','run.json'),original=readFileSync(file,'utf8');
+ for(const command of [[],['node','scripts/engineering/suites.ts','run','core-builder'],['node','scripts/engineering/qualification-plan.ts','run',f.planFile,'harness-docs','core-builder.json']]){
   const v=JSON.parse(original) as Record<string,unknown>;v.command=command;writeFileSync(file,JSON.stringify(v));assert.throws(f.check,/planned shard/);
  }
  const source=JSON.parse(original) as Record<string,unknown>;source.commit='0'.repeat(40);writeFileSync(file,JSON.stringify(source));assert.throws(f.check,/planned shard/);
- writeFileSync(file,original);const receipt=path.join(f.receipts,'core.json');const r=JSON.parse(readFileSync(receipt,'utf8')) as Record<string,unknown>;r.instrumentation='none';writeFileSync(receipt,JSON.stringify(r));assert.throws(f.check,/measurement disposition/);
+ writeFileSync(file,original);const receipt=path.join(f.receipts,'core-builder.json');const r=JSON.parse(readFileSync(receipt,'utf8')) as Record<string,unknown>;r.instrumentation='none';writeFileSync(receipt,JSON.stringify(r));assert.throws(f.check,/measurement disposition/);
 });

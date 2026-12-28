@@ -6,6 +6,7 @@ import { closeSync, lstatSync, mkdirSync, openSync, realpathSync, renameSync, rm
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectLintDiagnostics } from "./lint-rules.ts";
+import { collectLintDiagnosticsParallel } from "./lint-pool.ts";
 
 const defaultRoot = fileURLToPath(new URL("../../", import.meta.url));
 const SAMPLE_LIMIT = 20;
@@ -75,6 +76,16 @@ export function saveLintReport({ root, reportPath, diagnostics }: {root: string;
       `Full report: ${destination} (sha256 ${createHash("sha256").update(serialized).digest("hex")})`],
     exitCode: report.status === "fail" ? 1 : 0,
   };
+}
+
+export async function lintWithReportAsync(options: BuilderOptions & {report: string}) {
+  let diagnostics: LintDiagnostics;
+  try {
+    diagnostics = await collectLintDiagnosticsParallel(options);
+  } catch (error) {
+    diagnostics = { problems: [errorMessage(error)], warnings: [], complete: false };
+  }
+  return saveLintReport({ root: path.resolve(String(options.root ?? defaultRoot)), reportPath: options.report, diagnostics });
 }
 
 export function lintWithReport(options: BuilderOptions & {report: string}) {

@@ -3,8 +3,9 @@ import {errorMessage,errorCode,unknownField,type UnknownRecord} from "../../pack
 import { checkPcr, PCR_CHECK_HELP } from "../lib/pcr-check.ts";
 import { init } from "../lib/builder-operations.ts";
 import { importCpc } from "../lib/cpc-scaffold.ts";
-import { lint } from "../lib/lint-rules.ts";
-import { lintWithReport } from "../lib/lint-report.ts";
+import { formatLintOutcome } from "../lib/lint-rules.ts";
+import { collectLintDiagnosticsParallel } from "../lib/lint-pool.ts";
+import { lintWithReportAsync } from "../lib/lint-report.ts";
 import {
   bump,
   lifecycle,
@@ -184,7 +185,7 @@ Next:
 `;
 }
 
-function runCommand(command: string | undefined, options: CliOptions) {
+async function runCommand(command: string | undefined, options: CliOptions) {
   if (!command || command === "help" || command === "--help") {
     return { messages: [printHelp()], exitCode: 0 };
   }
@@ -209,9 +210,9 @@ function runCommand(command: string | undefined, options: CliOptions) {
   if (command === "lint") {
     if (Object.hasOwn(options, "report")) {
       if (typeof options.report!=="string" || !options.report.trim()) throw new Error("--report requires a non-empty value");
-      return lintWithReport({...options,report:options.report});
+      return await lintWithReportAsync({...options,report:options.report});
     }
-    return { messages: lint(options), exitCode: 0 };
+    return { messages: formatLintOutcome(await collectLintDiagnosticsParallel(options)), exitCode: 0 };
   }
   if (command === "import-cpc" || command === "scaffold-cpc") {
     if (options.help === true) {
@@ -245,10 +246,10 @@ function runCommand(command: string | undefined, options: CliOptions) {
   throw new Error(`Unknown command: ${command}`);
 }
 
-function main(argv: string[]) {
+async function main(argv: string[]) {
   try {
     const { command, options } = parseArgs(argv);
-    const { messages, exitCode } = runCommand(command, options);
+    const { messages, exitCode } = await runCommand(command, options);
     if (messages.length > 0) {
       process.stdout.write(`${messages.join("\n")}\n`);
     }
@@ -263,4 +264,4 @@ function main(argv: string[]) {
   }
 }
 
-main(process.argv.slice(2));
+await main(process.argv.slice(2));

@@ -39,24 +39,24 @@ function metadata(file: string): Record<string, unknown> { return JSON.parse(rea
 
 test("explicit collector argument parsing preserves generic commands and accepts only instrumented selections", () => {
   assert.deepEqual(parseCoverageCollectArguments(["--", "node", "app.ts"]), { command: ["node", "app.ts"] });
-  assert.deepEqual(parseCoverageCollectArguments(["--qualification-plan", "plan.json", "--selection", "core", "--", "node", "app.ts"]), {
-    qualification: { planFile: "plan.json", selection: "core" }, command: ["node", "app.ts"],
+  assert.deepEqual(parseCoverageCollectArguments(["--qualification-plan", "plan.json", "--selection", "core-builder", "--", "node", "app.ts"]), {
+    qualification: { planFile: "plan.json", selection: "core-builder" }, command: ["node", "app.ts"],
   });
   assert.equal(coverageSelection("documentation"), "documentation");
   for (const value of ["corpus", "all", "unknown", ""]) assert.throws(() => coverageSelection(value), /Invalid instrumented/);
   for (const args of [[], ["--"], ["--qualification-plan", "plan.json", "--", "node"],
-    ["--selection", "core", "--qualification-plan", "plan.json", "--", "node"],
-    ["--qualification-plan", "plan.json", "--selection", "core", "--unknown", "node"],
+    ["--selection", "core-builder", "--qualification-plan", "plan.json", "--", "node"],
+    ["--qualification-plan", "plan.json", "--selection", "core-builder", "--unknown", "node"],
     ["--qualification-plan", "plan.json", "--selection", "corpus", "--", "node"]]) assert.throws(() => parseCoverageCollectArguments(args), /requires|Invalid instrumented/);
 });
 
 test("command validation rejects arbitrary subsets, other plans, wrong selections and incomplete docs builds", () => {
-  const root = path.resolve("/qualification-root"), options = { planFile: "qualification.json", selection: "core" as const };
-  const command = ["node", "scripts/engineering/qualification-plan.ts", "run", "qualification.json", "core", "core.json"];
+  const root = path.resolve("/qualification-root"), options = { planFile: "qualification.json", selection: "core-builder" as const };
+  const command = ["node", "scripts/engineering/qualification-plan.ts", "run", "qualification.json", "core-builder", "core-builder.json"];
   assert.doesNotThrow(() => validateCoverageCommand(root, command, options));
-  assert.doesNotThrow(() => validateCoverageCommand(root, ["node", "scripts/engineering/qualification-plan.ts", "run", path.resolve(root, "qualification.json"), "core", "core.json"], options));
+  assert.doesNotThrow(() => validateCoverageCommand(root, ["node", "scripts/engineering/qualification-plan.ts", "run", path.resolve(root, "qualification.json"), "core-builder", "core-builder.json"], options));
   for (const wrong of [command.slice(0, 5), [...command, "extra"], ["node", "--test", "some.test.ts"],
-    command.map((value, index) => index === 3 ? "foreign.json" : value), command.map((value, index) => index === 4 ? "builder" : value)]) {
+    command.map((value, index) => index === 3 ? "foreign.json" : value), command.map((value, index) => index === 4 ? "harness-docs" : value)]) {
     assert.throws(() => validateCoverageCommand(root, wrong, options), /does not execute/);
   }
   assert.doesNotThrow(() => validateCoverageCommand(root, documentationCommand, { planFile: "qualification.json", selection: "documentation" }));
@@ -67,25 +67,25 @@ test("fresh measurement binding rejects old same-source invocations and malforme
   const { root, planFile, base } = fixture(t);
   const first = writeQualificationPlan(root, planFile), second = writeQualificationPlan(root, path.join(base, "next-plan.json"));
   assert.equal(first.planHash, second.planHash);
-  const expected = qualificationBinding(second, "core"), old = qualificationBinding(first, "core");
+  const expected = qualificationBinding(second, "core-builder"), old = qualificationBinding(first, "core-builder");
   assert.throws(() => assertCoverageQualificationBinding(old, expected), /stale/);
   assert.doesNotThrow(() => assertCoverageQualificationBinding(expected, expected));
-  for (const value of [undefined, null, {}, { ...expected, selection: "builder" }, { ...expected, planHash: "foreign" }, { ...expected, extra: true }]) {
+  for (const value of [undefined, null, {}, { ...expected, selection: "harness-docs" }, { ...expected, planHash: "foreign" }, { ...expected, extra: true }]) {
     assert.throws(() => assertCoverageQualificationBinding(value, expected), /missing, stale/);
   }
 });
 
 test("actual shard collection records its explicit binding before execution and in finalized raw metadata", async t => {
-  const { root, planFile, base, run } = fixture(t), observed = path.join(base, "observed.json"), receipt = path.join(base, "core.json");
+  const { root, planFile, base, run } = fixture(t), observed = path.join(base, "observed.json"), receipt = path.join(base, "core-builder.json");
   put(root, "scripts/engineering/qualification-plan.ts", `import {readFileSync,writeFileSync} from "node:fs";
     writeFileSync(${JSON.stringify(observed)}, readFileSync(${JSON.stringify(path.join(run, "run.json"))}));
     const {runQualificationShard}=await import(${JSON.stringify(qualificationUrl)});
     const result=await runQualificationShard(process.cwd(),process.argv[3],process.argv[4],process.argv[5]);
     process.exitCode=result.exitCode??1;`);
   put(root, "packages/pcr-core/value.unit.test.ts", 'import test from "node:test"; import {choose} from "../../src/value.ts"; test("actual measured shard",()=>{if(choose(true)!==1)throw new Error("bad");});');
-  const plan = writeQualificationPlan(root, planFile), expected = qualificationBinding(plan, "core");
-  const command = ["node", "scripts/engineering/qualification-plan.ts", "run", planFile, "core", receipt];
-  assert.equal(await collect(root, run, command, { planFile, selection: "core" }), 0);
+  const plan = writeQualificationPlan(root, planFile), expected = qualificationBinding(plan, "core-builder");
+  const command = ["node", "scripts/engineering/qualification-plan.ts", "run", planFile, "core-builder", receipt];
+  assert.equal(await collect(root, run, command, { planFile, selection: "core-builder" }), 0);
   const before = metadata(observed), final = metadata(path.join(run, "run.json"));
   assert.equal(before["status"], null);
   assertCoverageQualificationBinding(before["qualification"], expected);
@@ -120,7 +120,7 @@ test("documentation bytes outside the runtime coverage inventory remain bound an
 test("invalid declared commands or already-stale plans fail before creating measurements", async t => {
   const { root, planFile, run } = fixture(t);
   const plan = writeQualificationPlan(root, planFile);
-  await assert.rejects(() => collect(root, run, ["node", "--test", "arbitrary.test.ts"], { planFile, selection: "core" }), /does not execute/);
+  await assert.rejects(() => collect(root, run, ["node", "--test", "arbitrary.test.ts"], { planFile, selection: "core-builder" }), /does not execute/);
   assert.equal(existsSync(run), false);
   writeFileSync(planFile, JSON.stringify({ ...plan, planHash: "foreign" }));
   await assert.rejects(() => collect(root, run, documentationCommand, { planFile, selection: "documentation" }), /Stale or modified/);
@@ -138,7 +138,7 @@ test("generic nested collection under a qualified parent retains its own fixture
   }
   docsBuild(root, `const {collect}=await import(${JSON.stringify(moduleUrl)});
     process.env.PCR_QUALIFICATION_PLAN="must-not-be-inherited.json";
-    process.env.PCR_QUALIFICATION_SELECTION="core";
+    process.env.PCR_QUALIFICATION_SELECTION="core-builder";
     const status=await collect(${JSON.stringify(nestedRoot)},${JSON.stringify(nestedRun)},[process.execPath,"-e","console.log('generic nested measurement')"]);
     process.exitCode=status;`);
   writeQualificationPlan(root, planFile);

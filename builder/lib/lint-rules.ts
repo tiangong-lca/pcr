@@ -1155,7 +1155,12 @@ export function inspectPcrDirectory({
   };
 }
 
-export function collectLintDiagnostics(options: BuilderOptions): LintDiagnostics {
+export function collectGlobalLintDiagnostics(options: BuilderOptions): {
+  root: string;
+  pcrDirectories: string[];
+  problems: string[];
+  warnings: string[];
+} {
   const root = rootFromOptions(options);
   const problems: string[] = [];
   const warnings: string[] = [];
@@ -1199,33 +1204,49 @@ export function collectLintDiagnostics(options: BuilderOptions): LintDiagnostics
   }
 
   const pcrRoot = path.join(root, "library/pcrs");
-  for (const directory of discoverCanonicalPcrDirectories(pcrRoot, problems, root)) {
-    const result = inspectPcrDirectory({ root, pcrDir: directory });
-    problems.push(...result.problems);
-    warnings.push(...result.warnings);
-    if (!result.managedInputsSafe) {
-      continue;
-    }
+  const pcrDirectories = discoverCanonicalPcrDirectories(pcrRoot, problems, root);
+  return { root, pcrDirectories, problems, warnings };
+}
 
-    const state = inspectPublishedRevisionState({ root, pcrDir: directory });
-    problems.push(...state.problems);
-    warnings.push(...state.warnings);
-    if (state.revision) {
-      const revisionResult = inspectPcrDirectory({
-        root,
-        pcrDir: state.revision.revisionDir,
-        manifestFileName: "manifest.next.yaml",
-      });
-      problems.push(...revisionResult.problems);
-      warnings.push(...revisionResult.warnings);
-    }
+export function inspectPcrDirectoryWithRevision(root: string, directory: string): LintDiagnostics {
+  const problems: string[] = [];
+  const warnings: string[] = [];
+  const result = inspectPcrDirectory({ root, pcrDir: directory });
+  problems.push(...result.problems);
+  warnings.push(...result.warnings);
+  if (!result.managedInputsSafe) {
+    return { problems, warnings };
+  }
+
+  const state = inspectPublishedRevisionState({ root, pcrDir: directory });
+  problems.push(...state.problems);
+  warnings.push(...state.warnings);
+  if (state.revision) {
+    const revisionResult = inspectPcrDirectory({
+      root,
+      pcrDir: state.revision.revisionDir,
+      manifestFileName: "manifest.next.yaml",
+    });
+    problems.push(...revisionResult.problems);
+    warnings.push(...revisionResult.warnings);
+  }
+  return { problems, warnings };
+}
+
+export function collectLintDiagnostics(options: BuilderOptions): LintDiagnostics {
+  const { root, pcrDirectories, problems, warnings } = collectGlobalLintDiagnostics(options);
+
+  for (const directory of pcrDirectories) {
+    const inspected = inspectPcrDirectoryWithRevision(root, directory);
+    problems.push(...inspected.problems);
+    warnings.push(...inspected.warnings);
   }
 
   return { problems, warnings };
 }
 
-export function lint(options: BuilderOptions): string[] {
-  const { problems, warnings } = collectLintDiagnostics(options);
+export function formatLintOutcome(diagnostics: LintDiagnostics): string[] {
+  const { problems, warnings } = diagnostics;
   if (problems.length > 0) {
     throw new Error(`PCR library lint failed.\n${problems.map((problem) => `- ${problem}`).join("\n")}`);
   }
@@ -1243,6 +1264,10 @@ export function lint(options: BuilderOptions): string[] {
   }
 
   return ["PCR library lint passed."];
+}
+
+export function lint(options: BuilderOptions): string[] {
+  return formatLintOutcome(collectLintDiagnostics(options));
 }
 
 function requiredText(values: ReadonlyMap<string, string>, key: string): string { const text = values.get(key); if (text === undefined) throw new TypeError(`Missing managed text: ${key}`); return text; }

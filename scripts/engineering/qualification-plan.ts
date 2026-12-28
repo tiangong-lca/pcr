@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { discoverSuites, FULL_CORPUS_TEST, REPOSITORY_ROOT, runTestFiles, selectSuite } from "./suites.ts";
 import type { SuiteRunResult } from "./suites.ts";
 
-export const SHARD_NAMES = ["harness", "core", "builder", "consumer", "docs", "engineering", "corpus", "general"] as const;
+export const SHARD_NAMES = ["core-builder", "harness-docs", "consumer", "corpus"] as const;
 export type ShardName = typeof SHARD_NAMES[number];
 export interface TestIdentity { readonly path: string; readonly sha256: string }
 export interface QualificationPlan {
@@ -67,18 +67,15 @@ function fileIdentity(root: string, filename: string): string {
 
 /** Fixed repository ownership boundaries; callers never provide test path subsets. */
 export function partitionTests(files: readonly string[]): Readonly<Record<ShardName, readonly string[]>> {
-  const shards: Record<ShardName, string[]> = { harness: [], core: [], builder: [], consumer: [], docs: [], engineering: [], corpus: [], general: [] };
+  const shards: Record<ShardName, string[]> = { "core-builder": [], "harness-docs": [], consumer: [], corpus: [] };
   const seen = new Set<string>();
   for (const file of [...files].sort()) {
     if (seen.has(file)) throw new Error(`Duplicate qualification test: ${file}`);
     seen.add(file);
     const shard: ShardName = file === FULL_CORPUS_TEST ? "corpus"
-      : file.startsWith("builder/goal-harness/") || file.startsWith("builder/cli/goal") ? "harness"
-      : file.startsWith("packages/pcr-core/") ? "core"
-      : file.startsWith("builder/") ? "builder"
       : file.startsWith("packages/tiangong-pcr-cli/") || file.startsWith("packages/pcr-viewer/") || file.startsWith("tests/browser/") ? "consumer"
-      : file.startsWith("packages/pcr-docs/") ? "docs"
-      : file.startsWith("scripts/engineering/") ? "engineering" : "general";
+      : file.startsWith("builder/goal-harness/") || file.startsWith("builder/cli/goal") || file.startsWith("packages/pcr-docs/") ? "harness-docs"
+      : "core-builder";
     shards[shard].push(file);
   }
   for (const shard of SHARD_NAMES) Object.freeze(shards[shard]);
@@ -176,7 +173,7 @@ export interface QualificationVerification {
 }
 export function verifyQualificationReceipts(root: string, planFile: string, directory: string): QualificationVerification {
   const document = readCurrentQualificationPlan(root, planFile), seen = new Set<ShardName>();
-  const instrumentation: Record<ShardName, "none" | "v8-requested"> = { harness:"none", core:"none", builder:"none", consumer:"none", docs:"none", engineering:"none", corpus:"none", general:"none" };
+  const instrumentation: Record<ShardName, "none" | "v8-requested"> = { "core-builder": "none", "harness-docs": "none", consumer: "none", corpus: "none" };
   for (const filename of receiptFiles(directory)) {
     const value = record(readJson(filename), ["schemaVersion", "qualificationId", "planHash", "sourceHead", "sourceHash", "configurationHash", "shard", "tests", "instrumentation", "execution", "startedAt", "completedAt", "result"], "shard receipt");
     if (typeof value["shard"] !== "string") throw new Error("Invalid receipt shard");

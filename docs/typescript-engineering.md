@@ -21,9 +21,9 @@ checkPaths:
   - tests/agent/**
   - scripts/engineering/**
   - .github/workflows/**
-lastReviewedAt: 2026-12-27
-lastReviewedCommit: ce7088619400270021b2482e54b71d22b3cbcd6e
-lastReviewedNote: "Reviewed fail-closed opt-in darwin-arm64 CI_LOCAL_PLATFORMS routing in validate.yml; TypeScript engineering gates remain unchanged."
+lastReviewedAt: "2026-12-29"
+lastReviewedCommit: "ba3ddb09da5c723021aa2d564cd688bbb04abc43"
+lastReviewedNote: "Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
 related:
   - repository-coding-guidelines.md
   - offline-distribution.md

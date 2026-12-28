@@ -124,3 +124,23 @@ test('verified web construction and product sealing have separate mandatory boun
  assert.ok(!steps('documentation').some(s=>text(s.run??'').includes('packages/pcr-docs run build')));
  assert.ok(!steps('web-build').some(s=>text(s.run??'').includes('npm run product:build')));
 });
+
+test('fail-closed local routing covers all four platforms and publish reuses attested exact-SHA qualification',()=>{
+ for(const name of ['contracts','test-shards','web-build','documentation','sealed-web','source-coverage']){
+  const runsOn=text(job(name)['runs-on']);
+  assert.match(runsOn,/vars\.CI_LOCAL_PLATFORMS/u,name);
+  assert.match(runsOn,/tg-pcr-linux-x64/u,name);
+  assert.match(runsOn,/ubuntu-latest/u,name);
+  assert.match(runsOn,/dependabot\[bot\]/u,name);
+ }
+ for(const name of ['offline-distribution','sealed-distribution']){
+  const runsOn=text(job(name)['runs-on']);
+  assert.match(runsOn,/tg-pcr-\{0\}/u,name);
+  assert.match(runsOn,/matrix\.platform/u,name);
+  assert.match(runsOn,/matrix\.os/u,name);
+ }
+ const publish=object(parse(readFileSync(path.join(process.cwd(),'.github/workflows/publish.yml'),'utf8')) as unknown);
+ const pJobs=object(publish.jobs);
+ assert.match(text(object(pJobs['quality-gate']).if),/reuse_verified != 'true'/u);
+ assert.match(text(object(pJobs['product-publish']).if),/reuse_verified == 'true'/u);
+});

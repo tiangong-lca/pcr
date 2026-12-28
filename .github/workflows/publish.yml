@@ -22,6 +22,10 @@ on:
         type: choice
         default: none
         options: [none, tool, library]
+      force_revalidate:
+        description: Bypass attested exact-SHA qualification reuse and rerun full validation.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,10 +38,17 @@ jobs:
   release-context:
     if: (vars.PCR_PRODUCT_RELEASE_ENABLED == 'true' || vars.PCR_NPM_RELEASE_ENABLED == 'true') && github.repository == 'tiangong-lca/pcr' && github.repository_id == '1277836444' && github.repository_owner_id == '327771381'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
     outputs:
       tag: ${{ steps.context.outputs.tag }}
       dist_tag: ${{ steps.context.outputs.dist_tag }}
       product: ${{ steps.context.outputs.product }}
+      reuse_verified: ${{ steps.reuse.outputs.reuse_verified }}
+      reused_product_artifact_id: ${{ steps.reuse.outputs.reused_product_artifact_id }}
+      reused_validate_run_id: ${{ steps.reuse.outputs.reused_validate_run_id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,15 +81,24 @@ jobs:
             node builder/scripts/npm-release.ts context "$RELEASE_TAG"
             echo 'product=false' >> "$GITHUB_OUTPUT"
           fi
+      - name: Resolve attested exact-SHA full qualification for reuse
+        id: reuse
+        if: steps.context.outputs.product == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PCR_PRODUCT_TAG: ${{ steps.context.outputs.tag }}
+          PCR_FORCE_REVALIDATE: ${{ inputs.force_revalidate == true }}
+        run: node builder/scripts/qualification-reuse.ts resolve "$PCR_PRODUCT_TAG"
 
   quality-gate:
     needs: release-context
+    if: needs.release-context.outputs.reuse_verified != 'true'
     uses: ./.github/workflows/validate.yml
     with:
       product_tag: ${{ needs.release-context.outputs.product == 'true' && needs.release-context.outputs.tag || '' }}
 
   product-publish:
-    if: needs.release-context.outputs.product == 'true'
+    if: always() && needs.release-context.result == 'success' && needs.release-context.outputs.product == 'true' && (needs.quality-gate.result == 'success' || (needs.release-context.outputs.reuse_verified == 'true' && needs.quality-gate.result == 'skipped'))
     needs: [release-context, quality-gate]
     runs-on: ubuntu-latest
     environment: npm-release
@@ -109,9 +129,20 @@ jobs:
           git fetch --force origin '+refs/tags/*:refs/tags/*'
           node builder/scripts/product-release.ts context "$PRODUCT_TAG"
       - name: Download only the qualified product bundle
+        if: needs.release-context.outputs.reuse_verified != 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           artifact-ids: ${{ needs.quality-gate.outputs.product_artifact_id }}
+          path: dist/product-release
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Download the attested exact-SHA qualified product bundle
+        if: needs.release-context.outputs.reuse_verified == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.release-context.outputs.reused_product_artifact_id }}
+          run-id: ${{ needs.release-context.outputs.reused_validate_run_id }}
+          github-token: ${{ github.token }}
           path: dist/product-release
           merge-multiple: true
           digest-mismatch: error
@@ -120,7 +151,7 @@ jobs:
       - name: Verify, resume and publish the coordinated release
         env:
           GH_TOKEN: ${{ github.token }}
-          PCR_PRODUCT_BUILD_ARTIFACT_ID: ${{ needs.quality-gate.outputs.product_artifact_id }}
+          PCR_PRODUCT_BUILD_ARTIFACT_ID: ${{ needs.quality-gate.outputs.product_artifact_id || needs.release-context.outputs.reused_product_artifact_id }}
           PCR_NPM_DIST_TAG_OIDC_ENABLED: ${{ vars.PCR_NPM_DIST_TAG_OIDC_ENABLED }}
           PCR_EDGEONE_PROJECT_ID: makers-5hadzwjpsblu
           PCR_PRODUCT_PUBLISH_BUDGET_MS: 5400000
@@ -139,7 +170,7 @@ jobs:
           retention-days: 30
 
   npm-publish:
-    if: needs.release-context.outputs.product != 'true'
+    if: always() && needs.release-context.result == 'success' && needs.release-context.outputs.product != 'true' && (needs.quality-gate.result == 'success' || (needs.release-context.outputs.reuse_verified == 'true' && needs.quality-gate.result == 'skipped'))
     needs: [release-context, quality-gate]
     runs-on: ubuntu-latest
     environment: npm-release
