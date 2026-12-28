@@ -18,7 +18,6 @@ export interface StaticRouteAliasFile { path: string; bytes: number; sha256?: st
 const fullName = '__next._full.txt';
 const maximumFileBytes = 25_000_000;
 const maximumFiles = 20_000;
-const proactivePrefetchFilesThreshold = 18_000;
 const digestPattern = /^[a-f0-9]{64}$/u;
 function requireThat(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 function record(value: unknown): Record<string, unknown> {
@@ -219,7 +218,7 @@ export function prepareStaticRouteAliases(out: string, expectedSourceCommit: str
   const treePlan=planNavigationTrees(out,expectedSourceCommit,inventory);
   // Reserve the routing-only edgeone.json added during sealing of provider exports.
   const sealedFiles=(plan:typeof treePlan)=>files.size-pairs.length+1-(plan?.removed.length??0)+(plan?.added.length??0)+Number(treePlan!==undefined);
-  const navigation=treePlan&&sealedFiles(treePlan)>=proactivePrefetchFilesThreshold
+  const navigation=treePlan&&sealedFiles(treePlan)>=maximumFiles
     ?planNavigationTrees(out,expectedSourceCommit,inventory,true)
     :treePlan;
   requireThat(sealedFiles(navigation)<maximumFiles, `Prepared static route alias export exceeds the file limit (${sealedFiles(navigation)} files).`);
