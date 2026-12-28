@@ -102,8 +102,15 @@ jobs:
             packages/pcr-docs/package-lock.json
       - name: Install the pinned validation toolchain
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            export PATH="/opt/tools/npm-12.2.0/bin:$PATH"
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            export PATH="$npm_prefix/node_modules/.bin:$PATH"
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
           npm ci --prefer-offline
           npm --prefix packages/pcr-docs ci --prefer-offline
@@ -208,8 +215,15 @@ jobs:
             packages/pcr-docs/package-lock.json
       - name: Install pinned shard dependencies
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            export PATH="/opt/tools/npm-12.2.0/bin:$PATH"
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            export PATH="$npm_prefix/node_modules/.bin:$PATH"
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
           npm ci --prefer-offline
           npm --prefix packages/pcr-docs ci --prefer-offline
@@ -356,8 +370,13 @@ jobs:
             packages/pcr-docs/package-lock.json
       - name: Select the pinned product packaging toolchain
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
       - name: Install locked dependencies
         run: npm ci --prefer-offline && npm --prefix packages/pcr-docs ci --prefer-offline
@@ -451,8 +470,13 @@ jobs:
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Select the pinned product packaging toolchain
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
       - name: Install locked product tools
         run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
@@ -565,8 +589,15 @@ jobs:
       - name: Select the pinned offline package manager
         shell: bash
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            bin_dir="$npm_prefix/node_modules/.bin"
+            if command -v cygpath >/dev/null 2>&1; then bin_dir="$(cygpath -w "$bin_dir")"; fi
+            echo "$bin_dir" >> "$GITHUB_PATH"
           fi
       - name: Install locked build dependencies
         run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
@@ -634,8 +665,15 @@ jobs:
       - name: Select pinned package manager
         shell: bash
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            bin_dir="$npm_prefix/node_modules/.bin"
+            if command -v cygpath >/dev/null 2>&1; then bin_dir="$(cygpath -w "$bin_dir")"; fi
+            echo "$bin_dir" >> "$GITHUB_PATH"
           fi
       - name: Install qualification tools
         run: npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
@@ -701,8 +739,15 @@ jobs:
           key: playwright-${{ runner.os }}-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}
       - name: Install pinned qualification tools
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            export PATH="/opt/tools/npm-12.2.0/bin:$PATH"
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            export PATH="$npm_prefix/node_modules/.bin:$PATH"
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
           npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
           if node -e "import('playwright').then(async p => { const fs = await import('node:fs'); if (!fs.existsSync(p['${{ matrix.engine }}'].executablePath())) process.exit(1); }).catch(() => process.exit(1))"; then
@@ -806,8 +851,15 @@ jobs:
           cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
       - name: Install pinned measurement dependencies
         run: |
-          if [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
-            npm install --global npm@12.2.0 --ignore-scripts --no-audit --no-fund
+          if [ -x /opt/tools/npm-12.2.0/bin/npm ]; then
+            export PATH="/opt/tools/npm-12.2.0/bin:$PATH"
+            echo "/opt/tools/npm-12.2.0/bin" >> "$GITHUB_PATH"
+          elif [ "$(npm --version 2>/dev/null || true)" != "12.2.0" ]; then
+            npm_prefix="$RUNNER_TEMP/npm-12.2.0"
+            mkdir -p "$npm_prefix"
+            npm install --prefix "$npm_prefix" npm@12.2.0 --ignore-scripts --no-audit --no-fund
+            export PATH="$npm_prefix/node_modules/.bin:$PATH"
+            echo "$npm_prefix/node_modules/.bin" >> "$GITHUB_PATH"
           fi
           npm ci --prefer-offline --ignore-scripts --no-audit --no-fund
           npm --prefix packages/pcr-docs ci --prefer-offline --ignore-scripts --no-audit --no-fund
