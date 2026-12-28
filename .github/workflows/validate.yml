@@ -375,7 +375,7 @@ jobs:
           PCR_DOCS_GENERATE_WORKERS: ${{ runner.environment == 'self-hosted' && '4' || '2' }}
           PCR_NEXT_CPUS: ${{ runner.environment == 'self-hosted' && '4' || '2' }}
           PCR_SOURCE_VERIFY_WORKERS: '4'
-          PCR_BUILD_RELOCATE: '1'
+          PCR_BUILD_RELOCATE: ${{ runner.environment == 'github-hosted' && '1' || '0' }}
           PCR_EDGEONE_PREBUILT_ASSETS: '1'
           # Public ownership markers already served by the production site.
           PCR_GOOGLE_SITE_VERIFICATION: 4W5GYY5tOwicaRGTZr7AdfJ4VB8KB87r2ex-rZxP-fM
