@@ -111,17 +111,20 @@ function verifyTarChecksum(header: Buffer): void {
   }
 }
 
-function parsePaxRecords(payload: string): { path?: string; size?: number } {
+function parsePaxRecords(payload: Buffer): { path?: string; size?: number } {
   const out: { path?: string; size?: number } = {};
   let pos = 0;
   while (pos < payload.length) {
-    const spaceIdx = payload.indexOf(' ', pos);
+    const spaceIdx = payload.indexOf(0x20, pos);
     if (spaceIdx <= pos) throw new Error('Malformed PAX header record');
-    const recLen = Number.parseInt(payload.slice(pos, spaceIdx), 10);
-    if (!Number.isSafeInteger(recLen) || recLen <= 0 || pos + recLen > payload.length) {
+    const lenToken = payload.subarray(pos, spaceIdx).toString('ascii');
+    if (!/^[0-9]+$/u.test(lenToken)) throw new Error('Malformed PAX header length');
+    const recLen = Number.parseInt(lenToken, 10);
+    if (!Number.isSafeInteger(recLen) || recLen <= spaceIdx - pos + 1 || pos + recLen > payload.length) {
       throw new Error('Invalid PAX header length');
     }
-    const body = payload.slice(spaceIdx + 1, pos + recLen).replace(/\n$/u, '');
+    const endIdx = payload[pos + recLen - 1] === 0x0a ? pos + recLen - 1 : pos + recLen;
+    const body = payload.subarray(spaceIdx + 1, endIdx).toString('utf8');
     const eqIdx = body.indexOf('=');
     if (eqIdx > 0) {
       const key = body.slice(0, eqIdx);
@@ -141,9 +144,12 @@ function parsePaxRecords(payload: string): { path?: string; size?: number } {
   return out;
 }
 
+const MAX_TAR_ENTRIES = 200_000;
+const MAX_TAR_PATH_LENGTH = 4096;
+
 function assertSafeTarEntryPath(entryPath: string): void {
-  if (!entryPath || entryPath.includes('\0')) {
-    throw new Error('Empty or NUL tar entry path');
+  if (!entryPath || entryPath.includes('\0') || entryPath.length > MAX_TAR_PATH_LENGTH) {
+    throw new Error('Empty, NUL, or oversized tar entry path');
   }
   if (entryPath.startsWith('/') || entryPath.startsWith('\\') || /^[a-zA-Z]:/u.test(entryPath)) {
     throw new Error(`Unsafe absolute tar entry path: ${entryPath}`);
@@ -165,6 +171,7 @@ export function validateTarArchive(
     let offset = 0;
     let totalBytes = 0;
     let entryCount = 0;
+    const seenFiles = new Set<string>();
     let nextPax: { path?: string; size?: number } = {};
     let globalPax: { path?: string; size?: number } = {};
     let gnuLongName: string | undefined;
@@ -190,7 +197,7 @@ export function validateTarArchive(
         if (readExactBytes(fd, metaBuf, dataOffset) !== headerSize) {
           throw new Error('Truncated PAX metadata');
         }
-        const parsed = parsePaxRecords(metaBuf.toString('utf8'));
+        const parsed = parsePaxRecords(metaBuf);
         if (typeflag === 'x') nextPax = { ...nextPax, ...parsed };
         else globalPax = { ...globalPax, ...parsed };
         offset = dataOffset + Math.ceil(headerSize / TAR_BLOCK_BYTES) * TAR_BLOCK_BYTES;
@@ -220,6 +227,13 @@ export function validateTarArchive(
       gnuLongName = undefined;
 
       assertSafeTarEntryPath(effectivePath);
+      if (typeflag === '0' || typeflag === '\0') {
+        const normalized = effectivePath.replace(/^\.\//u, '');
+        if (seenFiles.has(normalized)) {
+          throw new Error(`Duplicate tar file member: ${effectivePath}`);
+        }
+        seenFiles.add(normalized);
+      }
       const paddedSize = Math.ceil(effectiveSize / TAR_BLOCK_BYTES) * TAR_BLOCK_BYTES;
       if (effectiveSize < 0 || dataOffset + paddedSize > fileSize) {
         throw new Error(`Truncated tar payload for ${effectivePath}`);
@@ -227,6 +241,10 @@ export function validateTarArchive(
       totalBytes += effectiveSize;
       if (totalBytes > maxExtractBytes) {
         throw new Error(`Tar extracted size ${String(totalBytes)} exceeds limit ${String(maxExtractBytes)}`);
+      }
+      entryCount += 1;
+      if (entryCount > MAX_TAR_ENTRIES) {
+        throw new Error(`Tar entry count exceeds limit ${String(MAX_TAR_ENTRIES)}`);
       }
       entryCount += 1;
       offset = dataOffset + paddedSize;
@@ -520,11 +538,16 @@ export async function restoreLanHandoff(options: {
   proxyUrl?: string;
   timeoutMs?: number;
   maxBytes?: number;
+  renameFn?: (oldPath: string, newPath: string) => void;
 }): Promise<{ hit: boolean; transport: 'unix' | 'proxy' | 'none' }> {
   if (!isSha256(options.sha256)) return { hit: false, transport: 'none' };
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const maxBytes = options.maxBytes ?? MAX_BLOB_BYTES;
+  const doRename = options.renameFn ?? renameSync;
+  const deadlineMs = Date.now() + timeoutMs;
+  const remainingMs = (): number => deadlineMs - Date.now();
   let tmpRoot = '';
+  let preserveTmpRoot = false;
   try {
     const absDest = path.resolve(options.destDir);
     const parentDir = path.dirname(absDest);
@@ -536,18 +559,24 @@ export async function restoreLanHandoff(options: {
     let transport: 'unix' | 'proxy' | 'none' = 'none';
     const sock = options.socketPath ?? '';
     if (sock && existsSync(sock)) {
-      const ok = await fetchBlobFromUnixSocket(sock, options.sha256, tarPath, timeoutMs, maxBytes);
-      if (ok) transport = 'unix';
+      const rem = remainingMs();
+      if (rem > 0) {
+        const ok = await fetchBlobFromUnixSocket(sock, options.sha256, tarPath, rem, maxBytes);
+        if (ok) transport = 'unix';
+      }
     }
     if (transport === 'none' && options.proxyUrl) {
-      const ok = await fetchBlobViaHttpProxy(
-        options.proxyUrl,
-        options.sha256,
-        tarPath,
-        timeoutMs,
-        maxBytes,
-      );
-      if (ok) transport = 'proxy';
+      const rem = remainingMs();
+      if (rem > 0) {
+        const ok = await fetchBlobViaHttpProxy(
+          options.proxyUrl,
+          options.sha256,
+          tarPath,
+          rem,
+          maxBytes,
+        );
+        if (ok) transport = 'proxy';
+      }
     }
     if (transport === 'none') return { hit: false, transport: 'none' };
 
@@ -557,25 +586,31 @@ export async function restoreLanHandoff(options: {
 
     if (existsSync(absDest)) {
       const backupDir = path.join(tmpRoot, 'prev');
-      renameSync(absDest, backupDir);
+      doRename(absDest, backupDir);
       try {
-        renameSync(extractDir, absDest);
+        doRename(extractDir, absDest);
       } catch (err) {
         try {
-          renameSync(backupDir, absDest);
-        } catch {
-          // Best-effort restore of previous directory.
+          doRename(backupDir, absDest);
+        } catch (rollbackErr) {
+          preserveTmpRoot = true;
+          throw new Error(
+            `Swap and rollback both failed; original directory preserved at ${backupDir}: ${
+              rollbackErr instanceof Error ? rollbackErr.message : String(rollbackErr)
+            }`,
+          );
         }
         throw err;
       }
     } else {
-      renameSync(extractDir, absDest);
+      doRename(extractDir, absDest);
     }
     return { hit: true, transport };
-  } catch {
+  } catch (err) {
+    if (preserveTmpRoot) throw err;
     return { hit: false, transport: 'none' };
   } finally {
-    if (tmpRoot) safeRm(tmpRoot);
+    if (tmpRoot && !preserveTmpRoot) safeRm(tmpRoot);
   }
 }
 

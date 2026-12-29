@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import os from 'node:os';
@@ -299,14 +299,16 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
       assert.equal(existsSync(destDir), false, `destDir must stay absent on failure case ${String(idx)}`);
     }
 
-    // Valid PAX (with size) + global PAX + GNU LongName + base-256 tar passes validateTarArchive
+    // Valid PAX (with size + UTF-8 multi-byte filename) + global PAX + GNU LongName + base-256 tar passes validateTarArchive
     const longPath = 'sub/'.repeat(5) + 'long-file.txt';
-    const mkPax = (kv: string): string => {
-      const len = String(kv.length + 2).length + 1 + kv.length + 1;
-      const adj = String(len).length + 1 + kv.length + 1;
-      return `${String(adj)} ${kv}\n`;
+    const mkPax = (kv: string): Buffer => {
+      const kvBytes = Buffer.byteLength(kv, 'utf8');
+      let len = String(kvBytes + 2).length + 1 + kvBytes + 1;
+      len = String(len).length + 1 + kvBytes + 1;
+      return Buffer.from(`${String(len)} ${kv}\n`, 'utf8');
     };
-    const paxRec = mkPax(`path=${longPath}`) + mkPax('size=9');
+    const paxRec = Buffer.concat([mkPax(`path=${longPath}`), mkPax('size=9')]);
+    const utf8PaxRec = Buffer.concat([mkPax('path=docs/说明.txt'), mkPax('size=4')]);
     const globalPaxRec = mkPax('comment=ok');
     const base256Header = buildTarHeader({ name: 'b256.txt', size: 0, typeflag: '0' });
     base256Header.fill(0, 124, 136);
@@ -321,9 +323,11 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
 
     const paxTar = Buffer.concat([
       buildRawTar([
-        { name: 'gpax', typeflag: 'g', body: Buffer.from(globalPaxRec) },
-        { name: 'pax', typeflag: 'x', body: Buffer.from(paxRec) },
+        { name: 'gpax', typeflag: 'g', body: globalPaxRec },
+        { name: 'pax', typeflag: 'x', body: paxRec },
         { name: 'fallback', typeflag: '0', body: Buffer.from('hello-pax') },
+        { name: 'pax-utf8', typeflag: 'x', body: utf8PaxRec },
+        { name: 'fallback-utf8', typeflag: '0', body: Buffer.from('utf8') },
         { name: 'gnu-name', typeflag: 'L', body: Buffer.from('gnu-dir/file.txt\0') },
         { name: 'short', typeflag: '0', body: Buffer.from('hello-gnu') },
       ]).subarray(0, -1024),
@@ -335,6 +339,46 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
     writeFileSync(paxTarFile, paxTar);
     validateTarArchive(paxTarFile, 1024);
     assert.throws(() => validateTarArchive(paxTarFile, 5), /exceeds limit/u);
+
+    // Duplicate regular file entries reject cleanly
+    const dupTarFile = path.join(root, 'dup.tar');
+    writeFileSync(
+      dupTarFile,
+      buildRawTar([
+        { name: 'same.txt', typeflag: '0', body: Buffer.from('one') },
+        { name: './same.txt', typeflag: '0', body: Buffer.from('two') },
+      ]),
+    );
+    assert.throws(() => validateTarArchive(dupTarFile), /Duplicate tar file member/u);
+
+    // Double-rename rollback failure preserves backup directory instead of deleting both
+    const rollbackDest = path.join(root, 'rollback-dest');
+    mkdirSync(rollbackDest, { recursive: true });
+    writeFileSync(path.join(rollbackDest, 'original.txt'), 'keep-me');
+    const okTar = buildRawTar([{ name: 'new.txt', typeflag: '0', body: Buffer.from('new-val') }]);
+    const okSha = storeTar(okTar);
+    let renameCalls = 0;
+    let capturedBackupPath = '';
+    await assert.rejects(
+      () =>
+        restoreLanHandoff({
+          sha256: okSha,
+          destDir: rollbackDest,
+          proxyUrl,
+          renameFn: (oldP, newP) => {
+            renameCalls += 1;
+            if (renameCalls === 1) {
+              capturedBackupPath = newP;
+              renameSync(oldP, newP);
+              return;
+            }
+            throw new Error(`simulated rename failure #${String(renameCalls)}`);
+          },
+        }),
+      /original directory preserved/u,
+    );
+    assert.ok(capturedBackupPath && existsSync(path.join(capturedBackupPath, 'original.txt')));
+    rmSync(path.dirname(capturedBackupPath), { recursive: true, force: true });
 
     // Corrupt tar checksum & malformed PAX reject cleanly
     const badCksum = Buffer.from(paxTar.subarray(0, 512));
