@@ -144,3 +144,14 @@ test('fail-closed local routing covers all four platforms and publish reuses att
  assert.match(text(object(pJobs['quality-gate']).if),/reuse_verified != 'true'/u);
  assert.match(text(object(pJobs['product-publish']).if),/reuse_verified == 'true'/u);
 });
+
+test('self-hosted jobs guard setup-node v7 package-manager-cache and keep fail-closed LAN handoff fallback',()=>{
+ for(const name of ['contracts','test-shards','web-build','documentation','offline-distribution','sealed-distribution','sealed-web','source-coverage']){
+  const sn=steps(name).find(s=>typeof s.uses==='string'&&s.uses.startsWith('actions/setup-node@'));
+  assert.ok(sn,name);
+  assert.equal(object(sn.with)['package-manager-cache'],"${{ runner.environment == 'github-hosted' }}",name);
+ }
+ assert.equal(step('documentation','Download the exact verified web build').if,"steps.lan-web.outputs.hit != 'true'");
+ assert.equal(step('sealed-distribution','Download the one sealed candidate').if,"steps.lan-product.outputs.hit != 'true'");
+ assert.equal(step('sealed-web','Download the same sealed candidate').if,"steps.lan-product.outputs.hit != 'true'");
+});
