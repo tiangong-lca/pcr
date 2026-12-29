@@ -340,6 +340,19 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
     validateTarArchive(paxTarFile, 1024);
     assert.throws(() => validateTarArchive(paxTarFile, 5), /exceeds limit/u);
 
+    // Exact entry counting (must not double-count members)
+    const threeEntryTar = path.join(root, 'three-entries.tar');
+    writeFileSync(
+      threeEntryTar,
+      buildRawTar([
+        { name: 'a.txt', typeflag: '0', body: Buffer.from('a') },
+        { name: 'b.txt', typeflag: '0', body: Buffer.from('b') },
+        { name: 'c.txt', typeflag: '0', body: Buffer.from('c') },
+      ]),
+    );
+    validateTarArchive(threeEntryTar, 1024, 3);
+    assert.throws(() => validateTarArchive(threeEntryTar, 1024, 2), /Tar entry count exceeds limit 2/u);
+
     // Duplicate regular file entries reject cleanly
     const dupTarFile = path.join(root, 'dup.tar');
     writeFileSync(

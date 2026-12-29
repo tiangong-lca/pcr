@@ -163,6 +163,7 @@ function assertSafeTarEntryPath(entryPath: string): void {
 export function validateTarArchive(
   tarPath: string,
   maxExtractBytes: number = MAX_BLOB_BYTES,
+  maxEntries: number = MAX_TAR_ENTRIES,
 ): void {
   const fd = openSync(tarPath, 'r');
   try {
@@ -243,10 +244,9 @@ export function validateTarArchive(
         throw new Error(`Tar extracted size ${String(totalBytes)} exceeds limit ${String(maxExtractBytes)}`);
       }
       entryCount += 1;
-      if (entryCount > MAX_TAR_ENTRIES) {
-        throw new Error(`Tar entry count exceeds limit ${String(MAX_TAR_ENTRIES)}`);
+      if (entryCount > maxEntries) {
+        throw new Error(`Tar entry count exceeds limit ${String(maxEntries)}`);
       }
-      entryCount += 1;
       offset = dataOffset + paddedSize;
     }
 
@@ -544,8 +544,8 @@ export async function restoreLanHandoff(options: {
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const maxBytes = options.maxBytes ?? MAX_BLOB_BYTES;
   const doRename = options.renameFn ?? renameSync;
-  const deadlineMs = Date.now() + timeoutMs;
-  const remainingMs = (): number => deadlineMs - Date.now();
+  const deadlineMs = performance.now() + timeoutMs;
+  const remainingMs = (): number => Math.ceil(deadlineMs - performance.now());
   let tmpRoot = '';
   let preserveTmpRoot = false;
   try {
