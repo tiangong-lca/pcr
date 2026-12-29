@@ -196,7 +196,8 @@ test('publishLanHandoff and restoreLanHandoff verify exact bytes over unix socke
     // 4. Live subprocess with NODE_USE_ENV_PROXY=1 & NO_PROXY omitting proxy IP (Windows KVM regression test)
     const winOutDir = path.join(root, 'win-env-proxy-out');
     const winGhOut = path.join(root, 'win-gh.out');
-    const scriptPath = fileURLToPath(new URL('./ci-lan-handoff.ts', import.meta.url));
+    const scriptExt = import.meta.url.endsWith('.js') ? '.js' : '.ts';
+    const scriptPath = fileURLToPath(new URL(`./ci-lan-handoff${scriptExt}`, import.meta.url));
     const childResult = await new Promise<{ code: number | null; stdout: string; stderr: string }>(
       (resolve) => {
         const child = spawn(
