@@ -22,7 +22,7 @@ checkPaths:
   - scripts/engineering/**
   - .github/workflows/**
 lastReviewedAt: 2026-12-30
-lastReviewedCommit: b510946230ec822b401065e65cf0ebf546fa8f68
+lastReviewedCommit: 0480fb2df0835b0dd5352665b6650c2a93866ea3
 lastReviewedNote: "Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
 related:
   - repository-coding-guidelines.md
