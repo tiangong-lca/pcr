@@ -20,7 +20,7 @@ function buildExportFixture(brokenIndex?: number) {
     fs.mkdirSync(path.join(out, stub.slice(1)), { recursive: true });
     fs.writeFileSync(path.join(out, stub.slice(1), "index.html"), "<!doctype html><html><body></body></html>");
   }
-  const pages: DocPage[] = [0, 1, 2, 3].map((i) => ({
+  const pages: DocPage[] = [0, 1, 2, 3, 4, 5].map((i) => ({
     key: `guide-${i}`,
     url: `/en/docs/guide-${i}/`,
     canonical: `${origin}/en/docs/guide-${i}/`,
@@ -90,6 +90,7 @@ test("exported page verification succeeds identically in serial and parallel wor
     await verifyExportedPages(context, 1);
     await verifyExportedPages(context, 2);
     await verifyExportedPages(context, 4);
+    await verifyExportedPages(context, 6);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

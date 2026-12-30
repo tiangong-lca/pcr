@@ -157,22 +157,23 @@ test('publishLanHandoff and restoreLanHandoff verify exact bytes over unix socke
       { RUNNER_TEMP: stageDir, GITHUB_OUTPUT: ghOutPut },
     );
     assert.equal(rcPut, 0);
-    const putLine = readFileSync(ghOutPut, 'utf8').trim();
-    const sha = putLine.split('=')[1] ?? '';
+    const putLines = readFileSync(ghOutPut, 'utf8').trim().split('\n');
+    const sha = putLines[0]?.split('=')[1] ?? '';
     assert.equal(isSha256(sha), true);
+    const stored = unixMock.blobs.get(sha);
+    assert.ok(stored && stored.length > 0);
+    assert.equal(putLines[1], `bytes=${String(stored.length)}`);
 
     const rcGet = await runCli(
       ['get', '--sha', sha, '--dir', unixOutDir, '--socket', sockPath],
       { GITHUB_OUTPUT: ghOutGet },
     );
     assert.equal(rcGet, 0);
-    assert.match(readFileSync(ghOutGet, 'utf8'), /hit=true\ntransport=unix/u);
+    assert.match(readFileSync(ghOutGet, 'utf8'), new RegExp(`hit=true\\ntransport=unix\\nbytes=${String(stored.length)}`, 'u'));
     assert.equal(readFileSync(path.join(unixOutDir, 'release.json'), 'utf8'), '{"tag":"v1"}\n');
     assert.equal(selectProductEntries(unixOutDir).includes('ignored.tmp'), false);
 
     // 2. Restore via HTTP proxy when unix socket is absent (mirrors Windows KVM & .131 ARM64 VM)
-    const stored = unixMock.blobs.get(sha);
-    assert.ok(stored);
     proxyMock.blobs.set(sha, stored);
     const proxyRes = await restoreLanHandoff({
       sha256: sha,
@@ -180,7 +181,7 @@ test('publishLanHandoff and restoreLanHandoff verify exact bytes over unix socke
       socketPath: path.join(root, 'missing.sock'),
       proxyUrl,
     });
-    assert.deepEqual(proxyRes, { hit: true, transport: 'proxy' });
+    assert.deepEqual(proxyRes, { hit: true, transport: 'proxy', bytes: stored.length });
     assert.equal(readFileSync(path.join(proxyOutDir, 'pkg.tgz'), 'utf8'), 'tarball-bytes');
 
     // 3. Atomic swap over pre-existing directory removes stale files cleanly
@@ -189,7 +190,7 @@ test('publishLanHandoff and restoreLanHandoff verify exact bytes over unix socke
       destDir: existingOutDir,
       socketPath: sockPath,
     });
-    assert.deepEqual(swapRes, { hit: true, transport: 'unix' });
+    assert.deepEqual(swapRes, { hit: true, transport: 'unix', bytes: stored.length });
     assert.equal(existsSync(path.join(existingOutDir, 'stale.txt')), false);
     assert.equal(readFileSync(path.join(existingOutDir, 'pkg.tgz'), 'utf8'), 'tarball-bytes');
 
@@ -225,12 +226,14 @@ test('publishLanHandoff and restoreLanHandoff verify exact bytes over unix socke
       },
     );
     assert.equal(childResult.code, 0, childResult.stderr);
-    assert.match(readFileSync(winGhOut, 'utf8'), /hit=true\ntransport=proxy/u);
+    assert.match(readFileSync(winGhOut, 'utf8'), new RegExp(`hit=true\\ntransport=proxy\\nbytes=${String(stored.length)}`, 'u'));
+    assert.deepEqual(JSON.parse(childResult.stdout.trim()), { hit: true, transport: 'proxy', bytes: stored.length });
     assert.equal(readFileSync(path.join(winOutDir, 'release.json'), 'utf8'), '{"tag":"v1"}\n');
 
     // 5. Full directory publish without product-only
     const fullPub = await publishLanHandoff({ sourceDir: srcDir, stageDir, socketPath: sockPath });
     assert.equal(fullPub.published, true);
+    assert.ok(fullPub.bytes > 0);
     assert.notEqual(fullPub.sha256, sha);
   } finally {
     await new Promise<void>((resolve) => unixMock.server.close(() => resolve()));
@@ -295,7 +298,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
         destDir,
         proxyUrl,
       });
-      assert.deepEqual(res, { hit: false, transport: 'none' }, `case ${String(idx)}`);
+      assert.deepEqual(res, { hit: false, transport: 'none', bytes: 0 }, `case ${String(idx)}`);
       assert.equal(existsSync(destDir), false, `destDir must stay absent on failure case ${String(idx)}`);
     }
 
@@ -421,7 +424,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
           destDir: path.join(root, 'bad-cl-out'),
           proxyUrl: `http://127.0.0.1:${String(badClPort)}`,
         }),
-        { hit: false, transport: 'none' },
+        { hit: false, transport: 'none', bytes: 0 },
       );
     } finally {
       await new Promise<void>((resolve) => badClServer.close(() => resolve()));
@@ -443,7 +446,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
         socketPath: slowPutSock,
         timeoutMs: 80,
       });
-      assert.deepEqual(pubTimeout, { published: false, sha256: '' });
+      assert.deepEqual(pubTimeout, { published: false, sha256: '', bytes: 0 });
     } finally {
       await new Promise<void>((resolve) => slowPutServer.close(() => resolve()));
     }
@@ -458,7 +461,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
       timeoutMs: 120,
     });
     const elapsedMs = Date.now() - startedAt;
-    assert.deepEqual(slowRes, { hit: false, transport: 'none' });
+    assert.deepEqual(slowRes, { hit: false, transport: 'none', bytes: 0 });
     assert.ok(elapsedMs < 2000, `deadline took too long: ${String(elapsedMs)}ms`);
     assert.equal(existsSync(slowOut), false);
 
@@ -469,7 +472,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
       destDir: truncOut,
       proxyUrl: `http://127.0.0.1:${String(truncPort)}`,
     });
-    assert.deepEqual(truncRes, { hit: false, transport: 'none' });
+    assert.deepEqual(truncRes, { hit: false, transport: 'none', bytes: 0 });
     assert.equal(existsSync(truncOut), false);
 
     // Oversized Content-Length fails closed via maxBytes
@@ -478,7 +481,7 @@ test('restoreLanHandoff rejects unsafe tar members, enforces overall deadline an
     const maxOut = path.join(root, 'max-out');
     assert.deepEqual(
       await restoreLanHandoff({ sha256: validSha, destDir: maxOut, proxyUrl, maxBytes: 100 }),
-      { hit: false, transport: 'none' },
+      { hit: false, transport: 'none', bytes: 0 },
     );
     assert.equal(existsSync(maxOut), false);
   } finally {
@@ -520,7 +523,7 @@ test('restoreLanHandoff fails closed on tampered bytes, 404 miss, invalid inputs
       socketPath: sockPath,
       proxyUrl,
     });
-    assert.deepEqual(resTamper, { hit: false, transport: 'none' });
+    assert.deepEqual(resTamper, { hit: false, transport: 'none', bytes: 0 });
     assert.equal(existsSync(outDir), false);
 
     // 404 miss
@@ -530,35 +533,36 @@ test('restoreLanHandoff fails closed on tampered bytes, 404 miss, invalid inputs
       socketPath: sockPath,
       proxyUrl,
     });
-    assert.deepEqual(resMiss, { hit: false, transport: 'none' });
+    assert.deepEqual(resMiss, { hit: false, transport: 'none', bytes: 0 });
 
     // Invalid SHA, missing socket, bad proxy URL, empty product dir, invalid CLI usage
     assert.deepEqual(await restoreLanHandoff({ sha256: 'bad', destDir: outDir, socketPath: sockPath }), {
       hit: false,
       transport: 'none',
+      bytes: 0,
     });
     assert.deepEqual(
       await restoreLanHandoff({ sha256: 'a'.repeat(64), destDir: outDir, proxyUrl: 'not-a-url' }),
-      { hit: false, transport: 'none' },
+      { hit: false, transport: 'none', bytes: 0 },
     );
     assert.deepEqual(
       await publishLanHandoff({ sourceDir: srcDir, stageDir, socketPath: path.join(root, 'nope.sock') }),
-      { published: false, sha256: '' },
+      { published: false, sha256: '', bytes: 0 },
     );
     assert.deepEqual(
       await publishLanHandoff({ sourceDir: emptyDir, stageDir, socketPath: sockPath, productOnly: true }),
-      { published: false, sha256: '' },
+      { published: false, sha256: '', bytes: 0 },
     );
     assert.equal(await runCli(['unknown']), 2);
 
     // Unreachable proxy port + non-http proxy protocol + put to closed socket
     assert.deepEqual(
       await restoreLanHandoff({ sha256: 'a'.repeat(64), destDir: outDir, proxyUrl: 'https://127.0.0.1:1' }),
-      { hit: false, transport: 'none' },
+      { hit: false, transport: 'none', bytes: 0 },
     );
     assert.deepEqual(
       await restoreLanHandoff({ sha256: 'a'.repeat(64), destDir: outDir, proxyUrl: 'http://127.0.0.1:1' }),
-      { hit: false, transport: 'none' },
+      { hit: false, transport: 'none', bytes: 0 },
     );
     assert.equal(
       await runCli(

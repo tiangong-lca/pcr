@@ -105,13 +105,12 @@ function buildMultiPcrFixture(): { temporary: string; root: string; pcrs: Array<
   return { temporary, root, pcrs };
 }
 
-test("parseGenerateWorkers accepts 1 through 4 and rejects invalid values", () => {
+test("parseGenerateWorkers accepts 1 through 12 and rejects invalid values", () => {
   assert.equal(parseGenerateWorkers(undefined), 1);
-  assert.equal(parseGenerateWorkers("1"), 1);
-  assert.equal(parseGenerateWorkers("2"), 2);
-  assert.equal(parseGenerateWorkers("3"), 3);
-  assert.equal(parseGenerateWorkers("4"), 4);
-  for (const invalid of ["", "0", "5", "two"]) {
+  for (let n = 1; n <= 12; n += 1) {
+    assert.equal(parseGenerateWorkers(String(n)), n);
+  }
+  for (const invalid of ["", "0", "13", "02", "two"]) {
     assert.throws(() => parseGenerateWorkers(invalid), /PCR_DOCS_GENERATE_WORKERS/u);
   }
 });
@@ -169,7 +168,7 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
     ],
     onEntry() {},
   };
-  await assert.rejects(runGeneratePcrPool(baseContext, { workers: 5 as never }), /Invalid PCR generation pool size/u);
+  await assert.rejects(runGeneratePcrPool(baseContext, { workers: 13 as never }), /Invalid PCR generation pool size/u);
   await runGeneratePcrPool({ ...baseContext, pcrs: [] }, { workers: 2 });
 
   // Fake child that reports failure for pcr.a
@@ -221,7 +220,7 @@ test("generate pool rejects invalid pool size, worker faults, and propagates tas
 });
 
 test('large out-of-order batches preserve every input position and reject the earliest source failure', async () => {
-  for (const fail of [false, true]) {
+  for (const [workers, fail] of [[2, false], [2, true], [3, false], [4, false], [8, false]] as const) {
     const observed: number[] = [];
     const children: Array<EventEmitter & {pid:number;connected:boolean;send:(message:Record<string,unknown>, callback?:(error:Error|null)=>void)=>boolean;kill:()=>boolean}> = [];
     const pcrs = Array.from({length:500}, (_,index) => ({id:`pcr.${index}`,path:`library/pcrs/test/batch/item-${index}`,readiness:{} as never}));
@@ -249,8 +248,8 @@ test('large out-of-order batches preserve every input position and reject the ea
       };
       return child;
     }) as never;
-    if(fail){await assert.rejects(runGeneratePcrPool(context,{workers:2,createChild}),/source-140/u);assert.deepEqual(observed,Array.from({length:140},(_,index)=>index));}
-    else{await runGeneratePcrPool(context,{workers:2,createChild});assert.deepEqual(observed,Array.from({length:500},(_,index)=>index));}
+    if(fail){await assert.rejects(runGeneratePcrPool(context,{workers,createChild}),/source-140/u);assert.deepEqual(observed,Array.from({length:140},(_,index)=>index));}
+    else{await runGeneratePcrPool(context,{workers,createChild});assert.deepEqual(observed,Array.from({length:500},(_,index)=>index));}
     assert.ok(children.every(child=>!child.connected));
   }
 });

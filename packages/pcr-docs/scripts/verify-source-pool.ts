@@ -8,7 +8,7 @@ export interface SourceVerificationRun extends SourceVerificationContext {
   readonly origin: string;
   readonly out: string;
 }
-export type SourceVerifyWorkerCount = 1 | 2 | 3 | 4;
+export type SourceVerifyWorkerCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 export interface SourceWorkerOptions {
   readonly workers?: SourceVerifyWorkerCount;
   readonly workerFile?: URL;
@@ -23,11 +23,9 @@ interface ChildState {
 }
 
 export function parseSourceVerifyWorkers(raw: string | undefined): SourceVerifyWorkerCount {
-  if (raw === undefined || raw === "1") return 1;
-  if (raw === "2") return 2;
-  if (raw === "3") return 3;
-  if (raw === "4") return 4;
-  throw new Error("PCR_SOURCE_VERIFY_WORKERS must be 1, 2, 3, or 4");
+  if (raw === undefined) return 1;
+  if (/^(?:[1-9]|1[0-2])$/u.test(raw)) return Number(raw) as SourceVerifyWorkerCount;
+  throw new Error("PCR_SOURCE_VERIFY_WORKERS must be an integer from 1 to 12");
 }
 
 /** Retain ordinary serial verification unless the caller explicitly selects child workers. */
@@ -44,9 +42,10 @@ export async function verifySourceDocuments(context: SourceVerificationRun, work
 
 /** Options expose the child boundary to owner tests without adding a runtime file override. */
 export async function runSourceVerificationPool(context: SourceVerificationRun, options: SourceWorkerOptions = {}): Promise<void> {
-  const workerCount = options.workers ?? 2;
-  if (workerCount !== 1 && workerCount !== 2 && workerCount !== 3 && workerCount !== 4) throw new Error("Invalid source verification pool size");
+  const requestedWorkers = options.workers ?? 2;
+  if (!Number.isInteger(requestedWorkers) || requestedWorkers < 1 || requestedWorkers > 12) throw new Error("Invalid source verification pool size");
   if (!context.documents.length) return;
+  const workerCount = Math.min(requestedWorkers, context.documents.length);
   const workerFile = options.workerFile ?? new URL(import.meta.url.endsWith(".js") ? "./verify-source-worker.js" : "./verify-source-worker.ts", import.meta.url);
   const createChild = options.createChild ?? fork;
   const pages = context.manifest.pages.map(page => ({url: page.url, sourcePath: page.sourcePath, sourceNodeIds: page.sourceNodeIds}));
@@ -135,7 +134,7 @@ export async function runSourceVerificationPool(context: SourceVerificationRun, 
     } catch (error) { rejectInfrastructure(error instanceof Error ? error : new Error(String(error))); }
   }
   try {
-    const childHeapMb = workerCount > 2 ? 2048 : 4096;
+    const childHeapMb = workerCount >= 6 ? 512 : workerCount > 2 ? 1024 : 4096;
     for (let number = 0; number < workerCount; number++) {
       const child = createChild(workerFile, [], {serialization: "advanced", stdio: ["ignore", "inherit", "inherit", "ipc"],
         env: {...process.env, NODE_OPTIONS: buildNodeOptions(process.env.NODE_OPTIONS)},

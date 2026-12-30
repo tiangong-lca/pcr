@@ -16,7 +16,7 @@ export interface GeneratePcrPoolContext {
   readonly pcrs: readonly PcrWorkItem[];
   readonly onEntry: (index: number, result: PcrEntryResult) => void;
 }
-export type GenerateWorkerCount = 1 | 2 | 3 | 4;
+export type GenerateWorkerCount = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 export interface GeneratePcrPoolOptions {
   readonly workers?: GenerateWorkerCount;
@@ -32,11 +32,9 @@ interface ChildState {
 }
 
 export function parseGenerateWorkers(raw: string | undefined): GenerateWorkerCount {
-  if (raw === undefined || raw === "1") return 1;
-  if (raw === "2") return 2;
-  if (raw === "3") return 3;
-  if (raw === "4") return 4;
-  throw new Error("PCR_DOCS_GENERATE_WORKERS must be 1, 2, 3, or 4");
+  if (raw === undefined) return 1;
+  if (/^(?:[1-9]|1[0-2])$/u.test(raw)) return Number(raw) as GenerateWorkerCount;
+  throw new Error("PCR_DOCS_GENERATE_WORKERS must be an integer from 1 to 12");
 }
 
 /** Retain ordinary serial generation unless the caller explicitly selects child workers. */
@@ -60,7 +58,7 @@ export async function generatePcrEntries(context: GeneratePcrPoolContext, worker
 
 export async function runGeneratePcrPool(context: GeneratePcrPoolContext, options: GeneratePcrPoolOptions = {}): Promise<void> {
   const requestedWorkers = options.workers ?? 2;
-  if (requestedWorkers !== 1 && requestedWorkers !== 2 && requestedWorkers !== 3 && requestedWorkers !== 4) {
+  if (!Number.isInteger(requestedWorkers) || requestedWorkers < 1 || requestedWorkers > 12) {
     throw new Error("Invalid PCR generation pool size");
   }
   if (!context.pcrs.length) return;
@@ -72,13 +70,16 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
   const children: ChildState[] = [];
   const outcomes = new Map<number, { result?: PcrEntryResult; error?: Error }>();
   // The default two-worker CI pool amortizes whole-source freshness checks over
-  // 128 records. Real-corpus parity/RSS measurements qualify this configuration;
-  // larger pools retain their existing smaller batch and heap envelopes.
-  const chunkSize = Math.min(workerCount === 2 ? 128 : 64, Math.max(1, Math.ceil(context.pcrs.length / workerCount)));
+  // 128 records. Larger pools tighten batch size, ahead buffer, and per-worker
+  // heap limits to keep aggregate RSS comfortably below the 6 GB budget.
+  const chunkSize = Math.min(
+    workerCount === 2 ? 128 : workerCount >= 6 ? 96 : 64,
+    Math.max(1, Math.ceil(context.pcrs.length / workerCount)),
+  );
   let nextIndex = 0;
   let frontier = 0;
   let firstFailure = Infinity;
-  const maxAhead = workerCount * chunkSize * 2;
+  const maxAhead = Math.min(256, workerCount * chunkSize * 2);
   let ending = false,
     infrastructureFailure: Error | undefined;
   let wake: (() => void) | undefined;
@@ -160,7 +161,7 @@ export async function runGeneratePcrPool(context: GeneratePcrPoolContext, option
     }
   }
   try {
-    const childHeapMb = workerCount >= 4 ? 768 : workerCount === 3 ? 1024 : 1536;
+    const childHeapMb = workerCount >= 6 ? 640 : workerCount >= 4 ? 768 : workerCount === 3 ? 1024 : 1536;
     for (let number = 0; number < workerCount; number++) {
       const child = createChild(workerFile, [], {
         serialization: "advanced",

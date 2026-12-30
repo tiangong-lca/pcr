@@ -47,3 +47,39 @@ test('source verification refuses incomplete or reordered source scope and malfo
   fs.writeFileSync(path.join(fixture.app, '.generated', source.inventoryPath), JSON.stringify({anchorTargets: {invalid: 42}}));
   assert.throws(() => verifySourceDocument(source, fixture.context()), /Invalid source anchor mapping/u);
 });
+
+test('source verification indexes multi-page sources, skips non-source pages, and keeps first-match link semantics', t => {
+  const fixture = sourceFixture(2);
+  t.after(() => fixture.close());
+  const base = fixture.context();
+  const page0 = base.manifest.pages[0]!;
+  const source0 = fixture.documents[0]!;
+  const pagesWithNonSource = [
+    {url: '/catalog/', sourceNodeIds: []},
+    ...base.manifest.pages,
+    {url: '/document-0-extra/', sourcePath: source0.sourcePath, sourceNodeIds: []},
+  ];
+  const linksWithDuplicates = [
+    ...base.report.links,
+    {source: source0.sourcePath, original: 'ref.md', target: '/first/'},
+    {source: source0.sourcePath, original: 'ref.md', target: '/second/'},
+  ];
+  const extraContext = {
+    ...base,
+    manifest: {pages: pagesWithNonSource},
+    report: {links: linksWithDuplicates},
+    readPage: (url: string) => base.readPage(url === '/document-0-extra/' ? page0.url : url),
+  };
+  assert.throws(
+    () => verifySourceDocument(source0, extraContext),
+    /Unexpected source marker/u,
+  );
+  assert.throws(
+    () => verifySourceDocument({...source0, sourcePath: 'sources/document-0.md'}, {
+      ...base,
+      manifest: {pages: [{url: '/catalog/', sourceNodeIds: []}]},
+      report: {links: []},
+    }),
+    /Source coverage mismatch/u,
+  );
+});

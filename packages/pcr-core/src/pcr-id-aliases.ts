@@ -188,8 +188,8 @@ export function pcrIdAliasValidationDependencies({ root }: { root: string }): st
       );
     }
   }
-  for (const record of readCanonicalManifestInventory(normalizedRoot)) {
-    dependencies.add(record.relativePath);
+  for (const relativePath of collectCanonicalManifestPaths(normalizedRoot)) {
+    dependencies.add(relativePath);
   }
   return [...dependencies].sort(compareText);
 }
@@ -686,7 +686,7 @@ function assertPcrTargetsAndSources({ root, records, sources, manifests, issues 
   }
 }
 
-function readCanonicalManifestInventory(root: string): ManifestRecord[] {
+function collectCanonicalManifestPaths(root: string): string[] {
   const pcrRoot = path.join(root, ...PCR_ROOT.split("/"));
   try {
     lstatSync(pcrRoot);
@@ -699,16 +699,25 @@ function readCanonicalManifestInventory(root: string): ManifestRecord[] {
   assertCanonicalDirectory({ root, relativePath: PCR_ROOT, label: "PCR catalog root" });
   const manifestPaths: string[] = [];
   collectManifestPaths({ root, relativeDirectory: PCR_ROOT, manifestPaths });
-  return manifestPaths.map((relativePath) => {
+  return manifestPaths;
+}
+
+function readCanonicalManifestInventory(root: string): ManifestRecord[] {
+  return collectCanonicalManifestPaths(root).map((relativePath) => {
     const source = readContainedUtf8RegularFile({
       root,
       relativePath,
       label: "PCR manifest",
     });
+    const parsed = manifestRecord(parseYaml(source.text));
     return {
       directory: path.posix.dirname(relativePath),
       relativePath,
-      manifest: manifestRecord(parseYaml(source.text)),
+      manifest: {
+        id: parsed.id,
+        status: parsed.status,
+        content_maturity: parsed.content_maturity,
+      },
     };
   });
 }

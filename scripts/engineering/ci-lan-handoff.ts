@@ -509,23 +509,24 @@ export async function publishLanHandoff(options: {
   socketPath?: string;
   productOnly?: boolean;
   timeoutMs?: number;
-}): Promise<{ published: boolean; sha256: string }> {
+}): Promise<{ published: boolean; sha256: string; bytes: number }> {
   const sock = options.socketPath ?? DEFAULT_SOCKET;
-  if (!existsSync(sock)) return { published: false, sha256: '' };
+  if (!existsSync(sock)) return { published: false, sha256: '', bytes: 0 };
   let tarPath = '';
   try {
     mkdirSync(options.stageDir, { recursive: true });
     tarPath = path.join(options.stageDir, ARCHIVE_BASENAME);
     const entries = options.productOnly ? selectProductEntries(options.sourceDir) : undefined;
     if (options.productOnly && (!entries || entries.length === 0)) {
-      return { published: false, sha256: '' };
+      return { published: false, sha256: '', bytes: 0 };
     }
     packDirectoryToTar(options.sourceDir, tarPath, entries);
+    const bytes = statSync(tarPath).size;
     const digest = await sha256File(tarPath);
     const ok = await putBlobToUnixSocket(sock, digest, tarPath, options.timeoutMs);
-    return { published: ok, sha256: ok ? digest : '' };
+    return { published: ok, sha256: ok ? digest : '', bytes: ok ? bytes : 0 };
   } catch {
-    return { published: false, sha256: '' };
+    return { published: false, sha256: '', bytes: 0 };
   } finally {
     if (tarPath) safeRm(tarPath);
   }
@@ -539,8 +540,8 @@ export async function restoreLanHandoff(options: {
   timeoutMs?: number;
   maxBytes?: number;
   renameFn?: (oldPath: string, newPath: string) => void;
-}): Promise<{ hit: boolean; transport: 'unix' | 'proxy' | 'none' }> {
-  if (!isSha256(options.sha256)) return { hit: false, transport: 'none' };
+}): Promise<{ hit: boolean; transport: 'unix' | 'proxy' | 'none'; bytes: number }> {
+  if (!isSha256(options.sha256)) return { hit: false, transport: 'none', bytes: 0 };
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const maxBytes = options.maxBytes ?? MAX_BLOB_BYTES;
   const doRename = options.renameFn ?? renameSync;
@@ -578,9 +579,10 @@ export async function restoreLanHandoff(options: {
         if (ok) transport = 'proxy';
       }
     }
-    if (transport === 'none') return { hit: false, transport: 'none' };
+    if (transport === 'none') return { hit: false, transport: 'none', bytes: 0 };
 
     validateTarArchive(tarPath, maxBytes);
+    const bytes = statSync(tarPath).size;
     mkdirSync(extractDir, { recursive: true });
     extractTarInDirectory(extractDir, `../${ARCHIVE_BASENAME}`);
 
@@ -605,10 +607,10 @@ export async function restoreLanHandoff(options: {
     } else {
       doRename(extractDir, absDest);
     }
-    return { hit: true, transport };
+    return { hit: true, transport, bytes };
   } catch (err) {
     if (preserveTmpRoot) throw err;
-    return { hit: false, transport: 'none' };
+    return { hit: false, transport: 'none', bytes: 0 };
   } finally {
     if (tmpRoot && !preserveTmpRoot) safeRm(tmpRoot);
   }
@@ -644,13 +646,16 @@ export async function runCli(
   if (cmd === 'put' && dir) {
     const stageDir = path.join(env['RUNNER_TEMP'] || path.dirname(path.resolve(dir)), 'lan-handoff-stage');
     const res = await publishLanHandoff({ sourceDir: dir, stageDir, socketPath, productOnly });
-    writeGithubOutput([`${outputName}=${res.sha256}`], env['GITHUB_OUTPUT']);
+    writeGithubOutput([`${outputName}=${res.sha256}`, `bytes=${String(res.bytes)}`], env['GITHUB_OUTPUT']);
     process.stdout.write(`${JSON.stringify(res)}\n`);
     return 0;
   }
   if (cmd === 'get' && dir) {
     const res = await restoreLanHandoff({ sha256: sha, destDir: dir, socketPath, proxyUrl });
-    writeGithubOutput([`hit=${String(res.hit)}`, `transport=${res.transport}`], env['GITHUB_OUTPUT']);
+    writeGithubOutput(
+      [`hit=${String(res.hit)}`, `transport=${res.transport}`, `bytes=${String(res.bytes)}`],
+      env['GITHUB_OUTPUT'],
+    );
     process.stdout.write(`${JSON.stringify(res)}\n`);
     return 0;
   }
