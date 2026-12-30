@@ -27,7 +27,7 @@ checkPaths:
   - library/modules/**
   - docs/**
 lastReviewedAt: 2026-12-30
-lastReviewedCommit: 4b543ba6ae34c60730d54e8bc9f4576692795aee
+lastReviewedCommit: 0adeef10ac1638b2caef31a98f70e4dd1931cf9b
 lastReviewedNote: "Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
 ---
 

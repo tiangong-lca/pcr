@@ -1,7 +1,7 @@
 ---
-lastReviewedAt: "2026-12-29"
+lastReviewedAt: 2026-12-30
 lastReviewedNote: "Updated CI qualification sharding (8->4), parallel lint worker pool, four-platform fail-closed CI_LOCAL_PLATFORMS routing, attested exact-SHA release reuse, proactive prefetch packing threshold, and local pre-push hook; core schema, release, and coverage contracts unchanged."
-lastReviewedCommit: "ba3ddb09da5c723021aa2d564cd688bbb04abc43"
+lastReviewedCommit: 0adeef10ac1638b2caef31a98f70e4dd1931cf9b
 title: Generated PCR Documentation Site Contract
 docType: contract
 scope: repo
